@@ -56,7 +56,7 @@ export default function StartupsPage() {
           <div className="sl-container">
             <div className="sl-hero-grid">
               <div>
-                <span className="sl-eyebrow">Startups Directory · STUDY LIFE</span>
+                <span className="sl-eyebrow">Startups Directory · STUDLYF</span>
                 <h1 className="sl-h1" style={{ marginTop: 16 }}>
                   Find the companies building the future.
                 </h1>

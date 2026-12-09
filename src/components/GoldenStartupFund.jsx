@@ -27,7 +27,7 @@ const fundPillars = [
     label: 'B · Startup Accelerator',
     icon: Rocket,
     title: 'Cohort Mentorship, PMF & Pitch Preparation',
-    summary: 'A proposed STUDY LIFE founder-first acceleration track focused on validating customer demand, refining business models, and preparing for institutional capital.',
+    summary: 'A proposed STUDLYF founder-first acceleration track focused on validating customer demand, refining business models, and preparing for institutional capital.',
     points: [
       'Structured application review for idea and MVP-stage teams',
       '1:1 operator mentorship and product-market fit clinics',
@@ -215,7 +215,7 @@ export default function GoldenStartupFund() {
             </div>
 
             <p style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 'auto' }}>
-              Note: Golden Startup Fund is a proposed STUDY LIFE accelerator & resource framework. External investor profiles are informational and do not imply partnership or guaranteed funding.
+              Note: Golden Startup Fund is a proposed STUDLYF accelerator & resource framework. External investor profiles are informational and do not imply partnership or guaranteed funding.
             </p>
           </div>
         </div>

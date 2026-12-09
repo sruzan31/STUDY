@@ -42,11 +42,22 @@ const navLinks = [
   },
 ];
 
-export function BrandLogo() {
+export function BrandLogo({ variant = 'dark', height = 24 }) {
+  const src = variant === 'light'
+    ? '/images/brand/studlyf-logo-white.png'
+    : '/images/brand/studlyf-logo.png';
   return (
-    <Link className="sl-logo" to="/">
-      <span className="sl-logo-mark" aria-hidden="true">S</span>
-      <span>STUDY LIFE</span>
+    <Link className="sl-logo" to="/" aria-label="STUDLYF Home">
+      <img
+        src={src}
+        alt="STUDLYF"
+        style={{
+          height,
+          width: 'auto',
+          display: 'block',
+          objectFit: 'contain',
+        }}
+      />
     </Link>
   );
 }
@@ -175,7 +186,7 @@ export function Footer() {
       <div className="sl-container">
         <div className="sl-footer-grid">
           <div>
-            <BrandLogo />
+            <BrandLogo variant="light" height={24} />
             <p style={{ marginTop: 14, maxWidth: 320, fontSize: 14 }}>
               Everything you need to discover, build, connect and grow. A global startup, business, innovation and investment ecosystem platform.
             </p>
@@ -195,7 +206,7 @@ export function Footer() {
               <Link to="/opportunities">Opportunities & Jobs</Link>
               <Link to="/resources">Knowledge & Case Studies</Link>
               <Link to="/community">Community & Services</Link>
-              <Link to="/about">About Study Life</Link>
+              <Link to="/about">About STUDLYF</Link>
               <Link to="/about#contact">Contact & Help Center</Link>
             </div>
           </div>
@@ -211,7 +222,7 @@ export function Footer() {
           </div>
         </div>
         <div className="sl-footer-bottom">
-          <span>© {new Date().getFullYear()} STUDY LIFE. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} STUDLYF. All rights reserved.</span>
           <span>Startup, Business, Innovation & Investment Ecosystem</span>
         </div>
       </div>

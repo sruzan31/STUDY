@@ -63,7 +63,7 @@ export default function IndiaHeroMap() {
       {/* LEFT (58-60%): Large Detailed Animated India Vector Map */}
       <div className="sl-hero-map-canvas">
         <svg
-          viewBox="12 32 536 616"
+          viewBox="24 44 500 590"
           preserveAspectRatio="xMidYMid meet"
           role="img"
           aria-label="Animated geographical map of India startup hubs"
@@ -266,7 +266,7 @@ export default function IndiaHeroMap() {
               </div>
             ) : (
               <div style={{ padding: 18, borderRadius: 12, background: 'var(--bg-secondary)', border: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-secondary)' }}>
-                Active Indian startup hub tracked on STUDY LIFE.{' '}
+                Active Indian startup hub tracked on STUDLYF.{' '}
                 <Link to="/discover" style={{ color: 'var(--blue)', fontWeight: 600 }}>Explore full directory →</Link>
               </div>
             )}

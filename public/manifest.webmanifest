@@ -1,0 +1,16 @@
+{
+  "name": "STUDLYF",
+  "short_name": "STUDLYF",
+  "description": "STUDLYF — Where India's Startup Ecosystem Connects",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -207,7 +207,7 @@ export function ExpertProfilePage() {
                 </div>
                 <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13, color: 'var(--text-secondary)', marginBottom: 16 }}>
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required style={{ marginTop: 3 }} />
-                  <span>I understand STUDY LIFE does not guarantee responses from public ecosystem leaders.</span>
+                  <span>I understand STUDLYF does not guarantee responses from public ecosystem leaders.</span>
                 </label>
                 <button type="submit" className="sl-btn sl-btn-primary" style={{ width: '100%' }}>Submit Mentorship Request</button>
               </form>

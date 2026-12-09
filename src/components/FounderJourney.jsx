@@ -86,7 +86,7 @@ const journeySteps = [
     ctaTo: '/dashboard',
     items: [
       { title: 'Early Customer Onboarding', detail: 'Measure activation, retention, and organic referrals.' },
-      { title: 'Launch & Ecosystem Visibility', detail: 'Publish your verified profile on STUDY LIFE.' },
+      { title: 'Launch & Ecosystem Visibility', detail: 'Publish your verified profile on STUDLYF.' },
       { title: 'Hiring & Incubator Demo Days', detail: 'Recruit early builders and pitch accelerator cohorts.' },
     ],
   },

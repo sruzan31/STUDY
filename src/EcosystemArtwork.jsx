@@ -5,9 +5,9 @@ export default function EcosystemArtwork({ variant = 'map', label = 'India start
   return <div
     className={`ecosystem-art ecosystem-art--${safeVariant}`}
     role="img"
-    aria-label={`Abstract STUDY LIFE illustration for ${label}; not a photograph or depiction of a specific person or company.`}
+    aria-label={`Abstract STUDLYF illustration for ${label}; not a photograph or depiction of a specific person or company.`}
   >
-    <span className="ecosystem-art-kicker">STUDY LIFE <i>/</i> ECOSYSTEM</span>
+    <span className="ecosystem-art-kicker">STUDLYF <i>/</i> ECOSYSTEM</span>
     <span className="ecosystem-art-index" aria-hidden="true">01</span>
     <span className="ecosystem-art-orbit ecosystem-art-orbit-one" aria-hidden="true" />
     <span className="ecosystem-art-orbit ecosystem-art-orbit-two" aria-hidden="true" />

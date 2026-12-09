@@ -127,7 +127,7 @@ export function GlobalCompaniesPreview() {
   return <section className="global-preview section">
     <div className="global-preview-heading">
       <div><span className="eyebrow">A WIDER VIEW · GLOBAL COMPANY ARCHIVE</span><h2>Companies shaping<br/><em>the future.</em></h2></div>
-      <div><p>Explore the companies, founders and capital behind global industries - complementing Study Life's startup discovery.</p><Link className="link-arrow" to="/global-companies">Open the global archive <ArrowRight size={15}/></Link></div>
+      <div><p>Explore the companies, founders and capital behind global industries - complementing STUDLYF's startup discovery.</p><Link className="link-arrow" to="/global-companies">Open the global archive <ArrowRight size={15}/></Link></div>
     </div>
     <div className="global-preview-grid">
       {featured.map((company) => <Link to={`/global-companies/${company.slug}`} className="global-preview-item" key={company.slug}>

@@ -162,7 +162,7 @@ export default function FundingPage() {
                 ))}
               </div>
               <p style={{ fontSize: 12.5, marginTop: 12, color: 'var(--text-secondary)' }}>
-                Study Life facilitates discovery and preparation and does not issue government grants or execute regulated investment transactions.
+                STUDLYF facilitates discovery and preparation and does not issue government grants or execute regulated investment transactions.
               </p>
             </motion.div>
             <div className="sl-card" style={{ padding: 12 }}>

@@ -55,7 +55,7 @@ export default function CommunityPage() {
 
   const [posts, setPosts] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('studlyf_community_posts') || '[{"id":"p1","author":"Study Life Editorial","topic":"Founder Discussions","title":"What early customer-discovery question gave you the clearest signal?","body":"Share how you validated your first 10 paying users without overbuilding."}]');
+      return JSON.parse(localStorage.getItem('studlyf_community_posts') || '[{"id":"p1","author":"STUDLYF Editorial","topic":"Founder Discussions","title":"What early customer-discovery question gave you the clearest signal?","body":"Share how you validated your first 10 paying users without overbuilding."}]');
     } catch {
       return [];
     }

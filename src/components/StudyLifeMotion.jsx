@@ -119,7 +119,7 @@ const SEVEN_STAGES = [
     title: 'Product',
     summary: 'Architect your MVP using proven open-source stacks, cloud credits, and community feedback.',
     description:
-      'Ship a focused first version, publish your product launch in the Study Life community, and iterate rapidly with early adopter feedback.',
+      'Ship a focused first version, publish your product launch in the STUDLYF community, and iterate rapidly with early adopter feedback.',
     tools: ['Product Launch Showcase', 'Tech Stack & Open-Source Guides', 'AI Startup Assistant'],
     resources: [
       { label: 'Open-Source Technologies', to: '/resources/open-source' },
@@ -220,7 +220,7 @@ export function InteractiveStartupJourney7Stage() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.5, delay: 0.16, ease: easeOut }}
             >
-              Select any stage along the founder lifecycle to see the exact tools, learning guides, and next actions inside Study Life.
+              Select any stage along the founder lifecycle to see the exact tools, learning guides, and next actions inside STUDLYF.
             </motion.p>
           </div>
 
@@ -593,7 +593,7 @@ export function EcosystemNetworkDiagram() {
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.06, ease: easeOut }}
           >
-            How Study Life connects the ecosystem
+            How STUDLYF connects the ecosystem
           </motion.h3>
         </div>
         <Link to={activeNode.to} className="sl-btn sl-btn-secondary sl-btn-sm">

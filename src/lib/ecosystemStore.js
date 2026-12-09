@@ -287,7 +287,7 @@ export function getNotifications() {
   return readLocal(STORAGE_KEYS.notifications, [
     {
       id: 'notif-welcome',
-      title: 'Welcome to STUDY LIFE',
+      title: 'Welcome to STUDLYF',
       body: 'Complete your startup or investor profile to unlock tailored ecosystem tools.',
       link: '/dashboard',
       is_read: false,
@@ -372,7 +372,7 @@ export function getMessages() {
   return readLocal(STORAGE_KEYS.messages, [
     {
       id: 'msg-1',
-      recipient: 'Study Life Ecosystem Team',
+      recipient: 'STUDLYF Ecosystem Team',
       subject: 'Welcome to direct ecosystem messaging',
       body: 'Use introduction requests on investor profiles or connection requests on co-founder profiles to start conversations.',
       created_at: new Date().toISOString(),

@@ -152,38 +152,58 @@ export default function HomePage() {
   const featuredInvestors = investors.slice(0, 4);
   const featuredFunding = fundingPrograms.slice(0, 4);
   const featuredOpportunities = opportunities.slice(0, 4);
+  const representedIndustries = new Set(startups.map((s) => s.industry).filter(Boolean)).size;
 
   return (
     <PageShell>
       <PageTransition>
-        {/* 1. HERO SECTION + INTERACTIVE INDIA STARTUP HUBS MAP */}
-        <section className="sl-hero">
-          <div className="sl-container">
+        {/* 1. HERO SECTION + FULL-WIDTH INTERACTIVE INDIA STARTUP HUBS MAP */}
+        <section className="sl-hero" style={{ paddingBlock: '36px 52px' }}>
+          <div className="sl-container-wide">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24, marginBottom: 28 }}>
-              <div style={{ maxWidth: 680 }}>
-                <span className="sl-eyebrow">GEOGRAPHIC ECOSYSTEM · STUDY LIFE</span>
-                <h1 className="sl-h1" style={{ marginTop: 14 }}>
+              <div style={{ flex: '1 1 560px', minWidth: 0 }}>
+                <span className="sl-eyebrow">GEOGRAPHIC ECOSYSTEM · STUDLYF</span>
+                <h1 className="sl-h1" style={{ marginTop: 12, fontSize: 'clamp(30px, 3.1vw, 44px)', lineHeight: 1.12 }}>
                   Explore India&apos;s Startup Hubs
                 </h1>
-                <p style={{ fontSize: 18, marginTop: 14, maxWidth: 600, lineHeight: 1.65 }}>
+                <p style={{ fontSize: 16.5, marginTop: 10, maxWidth: 680, lineHeight: 1.6 }}>
                   Discover India&apos;s growing startup ecosystem, explore regional innovation hubs and find the companies building the future.
                 </p>
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-                <Link to="/discover" className="sl-btn sl-btn-primary">
-                  Explore the ecosystem <ArrowRight size={17} />
-                </Link>
-                <button
-                  type="button"
-                  className="sl-btn sl-btn-secondary"
-                  onClick={() => document.getElementById('india-city-chips')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
-                >
-                  Browse by City
-                </button>
-                <Link to="/dashboard" className="sl-btn sl-btn-secondary">
-                  Build your startup
-                </Link>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 14, flexShrink: 0 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center' }}>
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--navy)' }}>10</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Startup Hubs</div>
+                  </div>
+                  <div style={{ width: 1, height: 28, background: 'var(--border)' }} />
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--navy)' }}>{startups.length}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Verified Startups</div>
+                  </div>
+                  <div style={{ width: 1, height: 28, background: 'var(--border)' }} />
+                  <div style={{ textAlign: 'right' }}>
+                    <div style={{ fontSize: 20, fontWeight: 800, color: 'var(--navy)' }}>{representedIndustries}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Industries</div>
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                  <Link to="/discover" className="sl-btn sl-btn-primary sl-btn-sm">
+                    Explore the ecosystem <ArrowRight size={15} />
+                  </Link>
+                  <button
+                    type="button"
+                    className="sl-btn sl-btn-secondary sl-btn-sm"
+                    onClick={() => document.getElementById('india-city-chips')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                  >
+                    Browse by City
+                  </button>
+                  <Link to="/dashboard" className="sl-btn sl-btn-secondary sl-btn-sm">
+                    Build your startup
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -204,7 +224,7 @@ export default function HomePage() {
         <section className="sl-section sl-section-alt">
           <div className="sl-container">
             <SectionHeader
-              eyebrow="The Study Life Platform"
+              eyebrow="The STUDLYF Platform"
               title="Eight connected modules for every stage of company building"
               subtitle="Every card opens a dedicated landing page with verified records, tailored tools, and next actions."
               action={<Link to="/discover" className="sl-btn sl-btn-secondary sl-btn-sm">Explore full directory</Link>}
@@ -341,7 +361,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="Startup Opportunities"
               title="Jobs, internships, accelerators, and co-founder tracks"
-              subtitle="Apply directly or save opportunities to your Study Life Workspace."
+              subtitle="Apply directly or save opportunities to your STUDLYF Workspace."
               action={<Link to="/opportunities" className="sl-btn sl-btn-secondary sl-btn-sm">Browse all opportunities</Link>}
             />
             <div className="sl-grid-2">
@@ -499,13 +519,13 @@ export default function HomePage() {
             >
               <div style={{ maxWidth: 620 }}>
                 <span className="sl-badge" style={{ background: 'rgba(245, 158, 11, 0.16)', color: '#FBBF24' }}>
-                  STUDY LIFE Workspace
+                  STUDLYF Workspace
                 </span>
                 <h2 style={{ fontSize: 34, color: '#FFFFFF', marginTop: 14 }}>
                   Ready to launch, fund, or join your next venture?
                 </h2>
                 <p style={{ color: '#CBD5E1', marginTop: 10, fontSize: 16 }}>
-                  Create your free Study Life workspace to access the Startup Creation Wizard, Business Model Canvas, investor deal pipeline, and funding tracker.
+                  Create your free STUDLYF workspace to access the Startup Creation Wizard, Business Model Canvas, investor deal pipeline, and funding tracker.
                 </p>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>

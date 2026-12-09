@@ -467,7 +467,7 @@ export const categoryPageConfigs = {
     imageAlt: imageManifest.heroes.about.alt,
     dataset: 'opportunities',
     highlights: ['Cloud & developer infrastructure perks', 'Enterprise design-partner programs', 'Verified service providers'],
-    cta: { label: 'Contact Study Life Partnerships', to: '/about' },
+    cta: { label: 'Contact STUDLYF Partnerships', to: '/about' },
   },
 
   // === RESOURCES (7) ===

@@ -26,7 +26,7 @@ export function InsightsPage() {
       <section className="sl-page-hero">
         <div className="sl-container">
           <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <span className="sl-eyebrow">STUDY LIFE Insights</span>
+            <span className="sl-eyebrow">STUDLYF Insights</span>
             <h1>Editorial Reporting on India’s Startup Economy.</h1>
             <p>
               Case studies, infrastructure briefs, and deep dives into the founders and technologies shaping India’s innovation landscape.
@@ -96,7 +96,7 @@ export function InsightsPage() {
             <span className="sl-eyebrow">Verified Dataset Breakdown</span>
             <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', marginBottom: 8 }}>Indian Startup Distribution</h2>
             <p style={{ fontSize: 13.5, marginBottom: 24 }} className="sl-mono">
-              Source: STUDY LIFE Verified Directory · {startups.length} profiled startups · Last checked Dec 2026
+              Source: STUDLYF Verified Directory · {startups.length} profiled startups · Last checked Dec 2026
             </p>
             <div className="sl-grid-2">
               <div className="sl-card" style={{ padding: 24 }}>

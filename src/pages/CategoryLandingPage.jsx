@@ -99,7 +99,7 @@ export default function CategoryLandingPage({ routePath }) {
         <section className="sl-section">
           <div className="sl-container" style={{ textAlign: 'center', padding: '48px 0' }}>
             <h1>Category not found</h1>
-            <p style={{ marginTop: 12 }}>Explore the main Study Life ecosystem directories instead.</p>
+            <p style={{ marginTop: 12 }}>Explore the main STUDLYF ecosystem directories instead.</p>
             <div style={{ marginTop: 20 }}>
               <Link to="/discover" className="sl-btn sl-btn-primary">Open Discover</Link>
             </div>

@@ -9,7 +9,7 @@ const pillars = [
   {
     icon: Compass,
     title: 'Verified Ecosystem Directory',
-    copy: 'Every startup, founder, investor, and opportunity profile on STUDY LIFE is grounded in verifiable public records and official company sources.',
+    copy: 'Every startup, founder, investor, and opportunity profile on STUDLYF is grounded in verifiable public records and official company sources.',
   },
   {
     icon: Users,
@@ -24,7 +24,7 @@ const pillars = [
   {
     icon: Layers,
     title: 'Regional & Sector Depth',
-    copy: 'From Bengaluru FinTech and Chennai SaaS to Mumbai quick commerce and Hyderabad DeepTech, STUDY LIFE maps India’s innovation hubs.',
+    copy: 'From Bengaluru FinTech and Chennai SaaS to Mumbai quick commerce and Hyderabad DeepTech, STUDLYF maps India’s innovation hubs.',
   },
 ];
 
@@ -37,10 +37,10 @@ export default function AboutPage() {
         <div className="sl-container">
           <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: 44, alignItems: 'center' }}>
             <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-              <span className="sl-eyebrow">About STUDY LIFE</span>
+              <span className="sl-eyebrow">About STUDLYF</span>
               <h1>Connecting people, ideas and opportunities.</h1>
               <p style={{ marginTop: 14, fontSize: 17 }}>
-                STUDY LIFE is a startup, business, innovation and investment ecosystem platform connecting founders, investors, experts, students, and builders.
+                STUDLYF is a startup, business, innovation and investment ecosystem platform connecting founders, investors, experts, students, and builders.
               </p>
               <div style={{ marginTop: 26, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 <Link className="sl-btn sl-btn-primary" to="/discover">
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <div className="sl-container">
           <div className="sl-section-head">
             <div>
-              <span className="sl-eyebrow">Why STUDY LIFE Exists</span>
+              <span className="sl-eyebrow">Why STUDLYF Exists</span>
               <h2>Our Approach</h2>
               <p>
                 Finding reliable information about Indian startups, active investors, and real opportunities shouldn’t require piecing together scattered links.

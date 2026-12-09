@@ -652,7 +652,7 @@ export default function DashboardPage({ initialRole }) {
             </div>
             {!aiConfigured ? (
               <div style={{ marginTop: 14, padding: 16, borderRadius: 12, background: 'var(--bg-secondary)', border: '1px solid var(--border)', fontSize: 14 }}>
-                <strong>AI Provider Not Configured:</strong> To enable live AI drafting for business plans, pitch deck outlines, and competitor research, configure a server-side AI proxy endpoint (without exposing provider keys in frontend code). Study Life never fabricates market statistics, funding data, or customer demand.
+                <strong>AI Provider Not Configured:</strong> To enable live AI drafting for business plans, pitch deck outlines, and competitor research, configure a server-side AI proxy endpoint (without exposing provider keys in frontend code). STUDLYF never fabricates market statistics, funding data, or customer demand.
               </div>
             ) : (
               <p style={{ marginTop: 12 }}>AI provider is active for structured workspace drafting.</p>

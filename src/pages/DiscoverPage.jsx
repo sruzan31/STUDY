@@ -228,7 +228,7 @@ export default function DiscoverPage() {
               </div>
             </motion.div>
 
-            {/* Right Column: Study Life Discover Hero + Subcategory Quick Tracks */}
+            {/* Right Column: STUDLYF Discover Hero + Subcategory Quick Tracks */}
             <motion.div
               initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}

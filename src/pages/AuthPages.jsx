@@ -98,7 +98,7 @@ export default function AuthPage({ mode = 'login' }) {
         </div>
 
         <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-          STUDY LIFE · Startup, Business & Investment Ecosystem
+          STUDLYF · Startup, Business & Investment Ecosystem
         </div>
       </div>
 
@@ -109,7 +109,7 @@ export default function AuthPage({ mode = 'login' }) {
               {mode === 'login' ? 'Welcome Back' : mode === 'signup' ? `Step ${step} of 2 · Onboarding` : 'Account Recovery'}
             </span>
             <h1 style={{ fontSize: 30 }}>
-              {mode === 'login' ? 'Sign in to STUDY LIFE' : mode === 'signup' ? 'Create your STUDY LIFE profile' : 'Reset your password'}
+              {mode === 'login' ? 'Sign in to STUDLYF' : mode === 'signup' ? 'Create your STUDLYF profile' : 'Reset your password'}
             </h1>
             <p style={{ marginTop: 8, fontSize: 14.5 }}>
               {mode === 'login'
@@ -222,7 +222,7 @@ export default function AuthPage({ mode = 'login' }) {
 
           <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-secondary)', textAlign: 'center' }}>
             {mode === 'login' ? (
-              <>New to STUDY LIFE? <Link to="/signup" style={{ color: 'var(--blue)', fontWeight: 600 }}>Create an account</Link></>
+              <>New to STUDLYF? <Link to="/signup" style={{ color: 'var(--blue)', fontWeight: 600 }}>Create an account</Link></>
             ) : (
               <>Already have an account? <Link to="/login" style={{ color: 'var(--blue)', fontWeight: 600 }}>Sign in</Link></>
             )}

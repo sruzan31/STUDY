@@ -333,7 +333,7 @@ export function InvestorProfilePage() {
                 {inv.sectors.map((s) => <span key={s} className="sl-tag sl-tag-lavender">{s}</span>)}
               </div>
               <p style={{ fontSize: 12.5, marginTop: 18, color: 'var(--text-secondary)' }}>
-                Disclaimer: Listing an investor on STUDY LIFE does not imply they have agreed to invest or endorse any submission.
+                Disclaimer: Listing an investor on STUDLYF does not imply they have agreed to invest or endorse any submission.
               </p>
             </div>
             <div className="sl-card" style={{ padding: 28 }}>
