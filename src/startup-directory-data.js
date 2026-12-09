@@ -1,0 +1,553 @@
+const commonsPortrait = (url, source, credit, license, fullColor = true) => ({ url, source, credit, license, fullColor });
+
+const nithinPortrait = commonsPortrait(
+  null,
+  'https://commons.wikimedia.org/wiki/File:Nithin_Kamath_(Zerodha_Broking_Limited).jpg',
+  'Karthik Rangappa',
+  'CC BY 2.0',
+  false,
+);
+
+const nikhilPortrait = commonsPortrait(
+  '/images/founders/nikhil-kamath.jpg',
+  'https://commons.wikimedia.org/wiki/File:Picture_of_Nikhil_Kamath.jpg',
+  'Brian452',
+  'CC BY-SA 4.0',
+);
+
+const sachinPortrait = commonsPortrait(
+  '/images/founders/sachin-bansal.jpg',
+  'https://commons.wikimedia.org/wiki/File:Sachin_Bansal.jpg',
+  'Mylittlefinger',
+  'CC BY-SA 3.0',
+);
+
+const viditPortrait = commonsPortrait(
+  '/images/founders/vidit-aatrey.webp',
+  'https://commons.wikimedia.org/wiki/File:Meesho-CEO-Vidit-Aatrey.webp',
+  'Yuva,editer',
+  'CC BY 4.0',
+);
+
+const amanPortrait = commonsPortrait(
+  '/images/founders/aman-gupta.jpg',
+  'https://commons.wikimedia.org/wiki/File:Aman_Gupta_of_boAt_Lifestyle.jpg',
+  "Prime Minister's Office, Government of India",
+  'GODL-India',
+);
+
+const peyushPortrait = commonsPortrait(
+  '/images/founders/peyush-bansal.jpg',
+  'https://commons.wikimedia.org/wiki/File:Peyush_Bansal.jpg',
+  'Amrit6.4james',
+  'CC BY-SA 4.0',
+);
+
+const riteshPortrait = commonsPortrait(
+  '/images/founders/ritesh-agarwal.jpg',
+  'https://commons.wikimedia.org/wiki/File:Ritesh_Agrawal_OYO.jpg',
+  'Steve Jurvetson',
+  'CC BY 2.0',
+);
+
+const vijayPortrait = commonsPortrait(
+  '/images/founders/vijay-shekhar-sharma.jpg',
+  'https://commons.wikimedia.org/wiki/File:Vijay_Shekhar_Sharma,_Founder_and_Chief_Executive_Officer,_Paytm.jpg',
+  'Frank-Jurgen Richter',
+  'CC BY-SA 2.0',
+);
+
+const company = (entry) => ({
+  ...entry,
+  socials: entry.socials || [],
+  sources: [
+    { label: 'Official company website', href: entry.website },
+    ...(entry.historyUrl ? [{ label: 'Company history', href: entry.historyUrl }] : []),
+  ],
+});
+
+export const indianStartups = [
+  company({
+    slug: 'zerodha', name: 'Zerodha', logo: 'zerodha', industry: 'FinTech', city: 'Bengaluru', founded: 2010,
+    founders: [
+      { name: 'Nithin Kamath', role: 'Co-founder & CEO', bio: 'A trader before founding Zerodha, Nithin built the company around simpler, lower-cost access to Indian markets.', portrait: nithinPortrait },
+      { name: 'Nikhil Kamath', role: 'Co-founder', bio: 'Nikhil co-founded Zerodha with his brother Nithin and helped build its early trading business.', portrait: nikhilPortrait },
+    ],
+    summary: 'An Indian financial-services company offering online investing and brokerage tools. Zerodha set out to reduce the friction and cost of participating in the markets.',
+    problem: 'Traditional broking could be expensive and difficult to navigate for self-directed investors.',
+    products: ['Kite trading platform', 'Coin mutual funds', 'Console portfolio reports', 'Varsity investing education'],
+    mission: 'Make investing accessible with straightforward pricing, useful tools and investor education.',
+    journey: 'Founded in Bengaluru in 2010, Zerodha grew through a technology-first, customer-funded model and became a prominent retail brokerage and investing platform.',
+    website: 'https://zerodha.com/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://linkedin.com/company/zerodha' },
+      { label: 'Instagram', href: 'https://instagram.com/zerodhaonline/' },
+      { label: 'X', href: 'https://x.com/zerodha' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@zerodhaonline' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Zerodha',
+    story: 'Nithin Kamath approached brokerage from the perspective of a trader who had experienced its costs and complexity firsthand. Zerodha grew around transparent pricing, practical software and financial education.',
+  }),
+  company({
+    slug: 'razorpay', name: 'Razorpay', logo: 'razorpay', industry: 'FinTech', city: 'Bengaluru', founded: 2014,
+    founders: [
+      { name: 'Harshil Mathur', role: 'Co-founder', bio: 'Harshil Mathur co-founded Razorpay to make digital payments easier for Indian businesses.' },
+      { name: 'Shashank Kumar', role: 'Co-founder', bio: 'Shashank Kumar co-founded Razorpay and helped build its payments infrastructure for businesses.' },
+    ],
+    summary: 'A payments and business-finance platform that helps Indian companies accept, process and manage digital payments.',
+    problem: 'Businesses needed a simpler way to integrate online payments and reconcile transactions across channels.',
+    products: ['Payment Gateway', 'Payment Links', 'Subscriptions', 'RazorpayX business banking'],
+    mission: 'Help businesses of every size manage and move money through digital-first financial tools.',
+    journey: 'The founders began with online payment acceptance and expanded into a broader suite of payments and financial products for businesses.',
+    website: 'https://razorpay.com/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://linkedin.com/company/razorpay' },
+      { label: 'Instagram', href: 'https://www.instagram.com/razorpay/' },
+      { label: 'X', href: 'https://x.com/razorpay' },
+    ],
+    historyUrl: null,
+  }),
+  company({
+    slug: 'zomato', name: 'Zomato', logo: 'zomato', industry: 'FoodTech', city: 'Gurugram', founded: 2008,
+    founders: [
+      { name: 'Deepinder Goyal', role: 'Co-founder', bio: 'Deepinder Goyal co-founded the restaurant-discovery business that became Zomato.' },
+      { name: 'Pankaj Chaddah', role: 'Co-founder', bio: 'Pankaj Chaddah co-founded Zomato with Deepinder Goyal after working together at Bain & Company.' },
+    ],
+    summary: 'A consumer food platform connecting diners with restaurant discovery, ordering and delivery services.',
+    problem: 'Finding restaurant information and ordering meals conveniently was fragmented across menus, listings and phone calls.',
+    products: ['Restaurant discovery', 'Online food ordering', 'Food delivery'],
+    mission: 'Make better food experiences easier to discover and access.',
+    journey: 'The company began in 2008 as Foodiebay, sharing restaurant menus online, and later evolved into Zomato and a food-ordering platform.',
+    website: 'https://www.zomato.com/',
+    socials: [
+      { label: 'Instagram', href: 'https://www.instagram.com/zomato/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/zomato' },
+      { label: 'X', href: 'https://twitter.com/zomato' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Zomato',
+  }),
+  company({
+    slug: 'swiggy', name: 'Swiggy', logo: 'swiggy', industry: 'FoodTech', city: 'Bengaluru', founded: 2014,
+    founders: [
+      { name: 'Sriharsha Majety', role: 'Co-founder', bio: 'Sriharsha Majety co-founded Swiggy to improve the reliability of restaurant food delivery.' },
+      { name: 'Nandan Reddy', role: 'Co-founder', bio: 'Nandan Reddy co-founded Swiggy and helped develop its early delivery operations.' },
+      { name: 'Rahul Jaimini', role: 'Co-founder', bio: 'Rahul Jaimini co-founded Swiggy and contributed to its technology platform.' },
+    ],
+    summary: 'A Bengaluru-founded consumer platform for restaurant food delivery and on-demand convenience services.',
+    problem: 'Restaurant delivery was often inconsistent, with limited tracking and unreliable logistics.',
+    products: ['Restaurant food delivery', 'Instamart quick commerce', 'Dineout restaurant services'],
+    mission: 'Bring convenience to everyday food and local commerce needs.',
+    journey: 'Swiggy launched in Bengaluru in 2014, building its own delivery network before expanding its app into additional convenience categories.',
+    website: 'https://www.swiggy.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Swiggy',
+  }),
+  company({
+    slug: 'flipkart', name: 'Flipkart', logo: null, industry: 'E-commerce', city: 'Bengaluru', founded: 2007,
+    founders: [
+      { name: 'Sachin Bansal', role: 'Co-founder', bio: 'Sachin Bansal co-founded Flipkart after working in technology, helping establish its early online-bookstore business.', portrait: sachinPortrait },
+      { name: 'Binny Bansal', role: 'Co-founder', bio: 'Binny Bansal co-founded Flipkart and helped grow the company from online books into a broad marketplace.' },
+    ],
+    summary: 'A major Indian e-commerce marketplace that connects shoppers with products across categories and a nationwide fulfilment network.',
+    problem: 'Consumers had limited access to online selection and dependable e-commerce delivery in many Indian cities.',
+    products: ['Flipkart marketplace', 'Fashion and lifestyle shopping', 'Flipkart Wholesale'],
+    mission: 'Make a broad range of products and shopping services accessible to Indian consumers.',
+    journey: 'Started as an online bookstore in Bengaluru in 2007, Flipkart widened its catalogue and invested in payments, seller tools and logistics.',
+    website: 'https://www.flipkart.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Flipkart',
+  }),
+  company({
+    slug: 'meesho', name: 'Meesho', logo: null, industry: 'E-commerce', city: 'Bengaluru', founded: 2015,
+    founders: [
+      { name: 'Vidit Aatrey', role: 'Co-founder & CEO', bio: 'Vidit Aatrey co-founded Meesho to make online commerce more accessible to small businesses and individual sellers.', portrait: viditPortrait },
+      { name: 'Sanjeev Barnwal', role: 'Co-founder & CTO', bio: 'Sanjeev Barnwal co-founded Meesho and leads its technology direction.' },
+    ],
+    summary: 'An e-commerce marketplace focused on value-conscious shoppers and small businesses selling online.',
+    problem: 'Small merchants often lacked the tools and reach to sell products to customers beyond their local area.',
+    products: ['Meesho marketplace', 'Seller tools', 'Logistics and order management'],
+    mission: 'Enable small businesses to participate in digital commerce and help consumers shop affordably.',
+    journey: 'Founded in Bengaluru in 2015, Meesho developed from a social-commerce model into a broad online marketplace.',
+    website: 'https://www.meesho.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Meesho',
+  }),
+  company({
+    slug: 'zepto', name: 'Zepto', logo: null, industry: 'E-commerce', city: 'Mumbai', founded: 2021,
+    founders: [
+      { name: 'Aadit Palicha', role: 'Co-founder & CEO', bio: 'Aadit Palicha co-founded Zepto to build a fast, technology-led grocery delivery service.' },
+      { name: 'Kaivalya Vohra', role: 'Co-founder & CTO', bio: 'Kaivalya Vohra co-founded Zepto and helped create its software and operations platform.' },
+    ],
+    summary: 'A quick-commerce company that delivers groceries and everyday essentials through a network of local fulfilment centres.',
+    problem: 'Urban shoppers wanted routine grocery and household purchases delivered without planning a large weekly shop.',
+    products: ['Zepto grocery app', 'Fresh produce and pantry delivery', 'Everyday essentials'],
+    mission: 'Make everyday shopping convenient through a responsive local delivery network.',
+    journey: 'Founded in 2021 by Aadit Palicha and Kaivalya Vohra, Zepto built a quick-commerce model around local inventory and technology-enabled fulfilment.',
+    website: 'https://www.zepto.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Zepto_(company)',
+  }),
+  company({
+    slug: 'groww', name: 'Groww', logo: null, industry: 'FinTech', city: 'Bengaluru', founded: 2016,
+    founders: [
+      { name: 'Lalit Keshre', role: 'Co-founder & CEO', bio: 'Lalit Keshre co-founded Groww after working in financial services and technology.' },
+      { name: 'Harsh Jain', role: 'Co-founder', bio: 'Harsh Jain co-founded Groww, bringing product and technology experience to its investing platform.' },
+      { name: 'Ishan Bansal', role: 'Co-founder', bio: 'Ishan Bansal co-founded Groww and helped build its consumer investment products.' },
+      { name: 'Neeraj Singh', role: 'Co-founder', bio: 'Neeraj Singh is a co-founder of Groww and part of the founding team.' },
+    ],
+    summary: 'A digital investing platform for Indian consumers, with products for mutual funds, stocks and other financial assets.',
+    problem: 'New investors faced fragmented, intimidating processes when starting to invest online.',
+    products: ['Stocks', 'Mutual funds', 'ETFs', 'Groww credit and financial products'],
+    mission: 'Make investing simpler and more approachable for individuals.',
+    journey: 'Groww started in 2016 with a focus on mutual-fund investing and expanded its platform into additional investment products.',
+    website: 'https://groww.in/',
+    socials: [
+      { label: 'Instagram', href: 'https://www.instagram.com/groww_official/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/channel/UCw5TLrz3qADabwezTEcOmgQ' },
+      { label: 'X', href: 'https://twitter.com/_groww' },
+    ],
+    historyUrl: 'https://groww.in/about-us',
+  }),
+  company({
+    slug: 'phonepe', name: 'PhonePe', logo: 'phonepe', industry: 'FinTech', city: 'Bengaluru', founded: 2015,
+    founders: [
+      { name: 'Sameer Nigam', role: 'Co-founder', bio: 'Sameer Nigam co-founded PhonePe, helping build a consumer payments platform around UPI.' },
+      { name: 'Rahul Chari', role: 'Co-founder', bio: 'Rahul Chari co-founded PhonePe and leads technology and product engineering.' },
+      { name: 'Burzin Engineer', role: 'Co-founder', bio: 'Burzin Engineer is a co-founder of PhonePe and part of its founding leadership team.' },
+    ],
+    summary: 'A digital payments and financial-services platform built around UPI payments, merchant acceptance and consumer financial products.',
+    problem: 'Consumers and small merchants needed a convenient way to make and accept digital payments.',
+    products: ['UPI payments', 'Merchant QR payments', 'Insurance and financial services'],
+    mission: 'Help people and businesses access useful digital payment and financial tools.',
+    journey: 'Founded in 2015, PhonePe helped bring UPI-based mobile payments to a broad consumer and merchant audience before expanding into adjacent services.',
+    website: 'https://www.phonepe.com/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/phonepe-internet' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@PhonePe_/' },
+      { label: 'X', href: 'https://twitter.com/PhonePe' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/PhonePe',
+  }),
+  company({
+    slug: 'paytm', name: 'Paytm', logo: 'paytm', industry: 'FinTech', city: 'Noida', founded: 2010,
+    founders: [
+      { name: 'Vijay Shekhar Sharma', role: 'Founder', bio: 'Vijay Shekhar Sharma founded One97 Communications, the parent company behind Paytm.', portrait: vijayPortrait },
+    ],
+    summary: 'A digital payments and financial-services brand offering consumer payment tools and services for merchants.',
+    problem: 'Cash-based transactions left consumers and merchants with fewer convenient digital payment options.',
+    products: ['Paytm UPI', 'Merchant payments', 'Bill payments and recharges', 'Financial services'],
+    mission: 'Make digital payments and financial services accessible to consumers and businesses.',
+    journey: 'Paytm began in 2010 with mobile recharges and bill payments, then expanded into wallet, merchant and digital payment services.',
+    website: 'https://paytm.com/',
+    socials: [
+      { label: 'Instagram', href: 'https://www.instagram.com/paytm/' },
+      { label: 'YouTube', href: 'https://youtube.com/c/paytm' },
+      { label: 'X', href: 'https://twitter.com/paytm' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Paytm',
+  }),
+  company({
+    slug: 'nykaa', name: 'Nykaa', logo: null, industry: 'E-commerce', city: 'Mumbai', founded: 2012,
+    founders: [
+      { name: 'Falguni Nayar', role: 'Founder & CEO', bio: 'Falguni Nayar founded Nykaa after a career in investment banking, building a specialist beauty and lifestyle retailer.' },
+    ],
+    summary: 'An omnichannel beauty and fashion retailer combining curated online shopping with physical stores and owned brands.',
+    problem: 'Beauty shoppers had limited access to a broad, trusted assortment and product guidance in one place.',
+    products: ['Nykaa beauty marketplace', 'Nykaa Fashion', 'Owned beauty and personal-care brands', 'Retail stores'],
+    mission: 'Help consumers discover beauty and lifestyle products through trusted curation and retail experiences.',
+    journey: 'Founded in Mumbai in 2012, Nykaa began as an online beauty retailer and expanded into fashion, owned brands and physical stores.',
+    website: 'https://www.nykaa.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Nykaa',
+    story: 'Falguni Nayar entered entrepreneurship after a long career in finance. She built Nykaa around specialist beauty retail, combining a wide online assortment with education and later physical stores.',
+  }),
+  company({
+    slug: 'lenskart', name: 'Lenskart', logo: null, industry: 'Consumer Technology', city: 'Gurugram', founded: 2010,
+    founders: [
+      { name: 'Peyush Bansal', role: 'Co-founder & CEO', bio: 'Peyush Bansal co-founded Lenskart to improve access to eyewear through technology and organised retail.', portrait: peyushPortrait },
+      { name: 'Amit Chaudhary', role: 'Co-founder', bio: 'Amit Chaudhary co-founded Lenskart and helped develop its technology-led eyewear retail model.' },
+      { name: 'Sumeet Kapahi', role: 'Co-founder', bio: 'Sumeet Kapahi is a co-founder of Lenskart and part of its original founding team.' },
+    ],
+    summary: 'An omnichannel eyewear retailer offering prescription glasses, sunglasses, contact lenses and eye-testing services.',
+    problem: 'Buying glasses could be costly and inconvenient, with limited choice and access to eye-care services.',
+    products: ['Prescription eyewear', 'Sunglasses', 'Contact lenses', 'At-home and in-store eye tests'],
+    mission: 'Make eyewear and eye-care services more accessible through online and physical retail.',
+    journey: 'Lenskart was founded in 2010 and developed an integrated retail model that combines online discovery, manufacturing and stores.',
+    website: 'https://www.lenskart.com/',
+    socials: [
+      { label: 'Instagram', href: 'https://www.instagram.com/lenskart/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/lenskart' },
+      { label: 'X', href: 'https://twitter.com/Lenskart_com' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Lenskart',
+    story: 'Peyush Bansal and his co-founders built Lenskart around a large, often overlooked consumer need: making eyewear easier to choose and buy. The company paired digital product discovery with a growing physical retail presence.',
+  }),
+  company({
+    slug: 'boat', name: 'boAt', logo: 'boat', industry: 'Consumer Technology', city: 'Gurugram', founded: 2016,
+    founders: [
+      { name: 'Aman Gupta', role: 'Co-founder', bio: 'Aman Gupta co-founded boAt, building a consumer electronics brand focused on audio and accessories.', portrait: amanPortrait },
+      { name: 'Sameer Mehta', role: 'Co-founder', bio: 'Sameer Mehta co-founded boAt and helped shape its product and business strategy.' },
+    ],
+    summary: 'An Indian consumer-electronics brand selling audio products and personal technology accessories.',
+    problem: 'Young consumers wanted accessible, design-led audio products that fit everyday listening and mobile use.',
+    products: ['Wireless earbuds', 'Headphones', 'Speakers', 'Wearables and charging accessories'],
+    mission: 'Create accessible consumer technology products for everyday use.',
+    journey: 'Founded in 2016, boAt grew from a focus on audio accessories into a broad portfolio spanning personal audio and connected devices.',
+    website: 'https://www.boat-lifestyle.com/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/boat-lifestyle/' },
+      { label: 'Instagram', href: 'https://www.instagram.com/boat.nirvana/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/channel/UCY3JXaO_v8H3E6hTYUp5qWQ' },
+      { label: 'X', href: 'https://twitter.com/RockWithboAt' },
+    ],
+    historyUrl: null,
+  }),
+  company({
+    slug: 'ather-energy', name: 'Ather Energy', logo: null, industry: 'Mobility & EV', city: 'Bengaluru', founded: 2013,
+    founders: [
+      { name: 'Tarun Mehta', role: 'Co-founder & CEO', bio: 'Tarun Mehta co-founded Ather Energy to develop electric two-wheelers and the systems around them.' },
+      { name: 'Swapnil Jain', role: 'Co-founder', bio: 'Swapnil Jain co-founded Ather Energy and leads engineering and technology.' },
+    ],
+    summary: 'An electric two-wheeler company developing scooters, charging infrastructure and software-enabled ownership services.',
+    problem: 'Electric mobility adoption required vehicles designed for Indian roads alongside dependable charging and ownership support.',
+    products: ['Ather electric scooters', 'Ather Grid charging network', 'Ather mobile app'],
+    mission: 'Build practical electric mobility products and the infrastructure that supports them.',
+    journey: 'Founded in Bengaluru in 2013, Ather developed electric scooters alongside a connected charging network and digital ownership experience.',
+    website: 'https://www.atherenergy.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Ather_Energy',
+  }),
+  company({
+    slug: 'physics-wallah', name: 'Physics Wallah', logo: null, industry: 'EdTech', city: 'Noida', founded: 2020,
+    founders: [
+      { name: 'Alakh Pandey', role: 'Co-founder', bio: 'Alakh Pandey began teaching physics online before co-founding Physics Wallah as an education company.' },
+      { name: 'Prateek Maheshwari', role: 'Co-founder', bio: 'Prateek Maheshwari co-founded Physics Wallah and helped build its technology and operating platform.' },
+    ],
+    summary: 'An education company offering online and offline preparation for school, entrance and professional examinations.',
+    problem: 'Many learners needed accessible, structured exam preparation at a more affordable price point.',
+    products: ['Online learning apps', 'Live and recorded classes', 'Test preparation', 'Offline learning centres'],
+    mission: 'Make quality learning resources more accessible to students preparing for important examinations.',
+    journey: 'Physics Wallah grew from Alakh Pandey’s online physics lessons into a broader education platform with digital courses and physical centres.',
+    website: 'https://www.pw.live/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/physicswallah/' },
+      { label: 'Instagram', href: 'https://www.instagram.com/physicswallah/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/c/PhysicsWallah' },
+      { label: 'X', href: 'https://x.com/physicswallahap' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Physics_Wallah',
+  }),
+  company({
+    slug: 'freshworks', name: 'Freshworks', logo: null, industry: 'SaaS', city: 'San Mateo, California', foundingCity: 'Chennai', founded: 2010,
+    founders: [
+      { name: 'Girish Mathrubootham', role: 'Co-founder', bio: 'Girish Mathrubootham co-founded Freshworks after seeing an opportunity to make business software easier to use.' },
+      { name: 'Shan Krishnasamy', role: 'Co-founder', bio: 'Shan Krishnasamy co-founded Freshworks and helped establish its product and engineering organisation.' },
+    ],
+    summary: 'A software company whose cloud products help businesses manage customer service, sales and employee experiences.',
+    problem: 'Business software was often complex to deploy and difficult for customer-facing teams to use.',
+    products: ['Freshdesk', 'Freshsales', 'Freshservice', 'Freshchat'],
+    mission: 'Make business software more accessible and useful for the people who work with customers.',
+    journey: 'Founded in Chennai in 2010 as Freshdesk, the company expanded its cloud software portfolio and later adopted the Freshworks name.',
+    website: 'https://www.freshworks.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Freshworks',
+  }),
+  company({
+    slug: 'cred', name: 'CRED', logo: null, industry: 'FinTech', city: 'Bengaluru', founded: 2018,
+    founders: [
+      { name: 'Kunal Shah', role: 'Founder', bio: 'Kunal Shah founded CRED to build financial products around credit-card payments and member rewards.' },
+    ],
+    summary: 'A consumer-finance platform that began with credit-card bill payments and expanded into payments and financial products.',
+    problem: 'Credit-card payment and reward experiences were fragmented, with few tools that helped members manage them clearly.',
+    products: ['Credit-card bill payments', 'CRED rewards', 'CRED Pay', 'Credit and commerce services'],
+    mission: 'Build useful financial experiences for members and encourage timely credit payments.',
+    journey: 'Founded in Bengaluru in 2018, CRED started with a membership-based credit-card bill payment product and broadened its consumer finance offering.',
+    website: 'https://cred.club/',
+    historyUrl: 'https://cred.club/about',
+  }),
+  company({
+    slug: 'postman', name: 'Postman', logo: 'postman', industry: 'SaaS', city: 'Bengaluru', founded: 2014,
+    founders: [
+      { name: 'Abhinav Asthana', role: 'Co-founder & CEO', bio: 'Abhinav Asthana created Postman to make API development and collaboration easier for software teams.' },
+      { name: 'Ankit Sobti', role: 'Co-founder & CTO', bio: 'Ankit Sobti co-founded Postman and leads engineering for its API platform.' },
+      { name: 'Abhijit Kane', role: 'Co-founder', bio: 'Abhijit Kane co-founded Postman and helped develop the product for API teams.' },
+    ],
+    summary: 'A software platform used by developers to design, test, document and collaborate on APIs.',
+    problem: 'API development workflows were fragmented across tools, making testing and collaboration harder for engineering teams.',
+    products: ['Postman API Platform', 'API client', 'Collections and testing', 'API documentation and collaboration'],
+    mission: 'Help teams build and use APIs throughout the software development lifecycle.',
+    journey: 'Postman began as a lightweight API client in 2014 and developed into a collaborative platform for API design, testing and operations.',
+    website: 'https://www.postman.com/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/postman-platform' },
+      { label: 'Instagram', href: 'https://www.instagram.com/getpostman' },
+      { label: 'YouTube', href: 'https://www.youtube.com/postman/' },
+      { label: 'X', href: 'https://x.com/getpostman' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Postman_(software)',
+  }),
+  company({
+    slug: 'zoho', name: 'Zoho', logo: 'zoho', industry: 'SaaS', city: 'Chennai', founded: 1996,
+    founders: [
+      { name: 'Sridhar Vembu and co-founders', role: 'Founding team', bio: 'Sridhar Vembu and the founding team built Zoho into a privately held business-software company.' },
+    ],
+    summary: 'A privately held software company offering a broad suite of cloud applications for business operations and productivity.',
+    problem: 'Organisations needed connected business software without relying on a patchwork of disconnected tools.',
+    products: ['Zoho CRM', 'Zoho Mail', 'Zoho Books', 'Zoho Workplace', 'Zoho One'],
+    mission: 'Build practical business software and keep product development close to customers.',
+    journey: 'Founded in 1996 as AdventNet, the company evolved into Zoho Corporation and expanded its portfolio across business applications.',
+    website: 'https://www.zoho.com/',
+    historyUrl: 'https://en.wikipedia.org/wiki/Zoho_Corporation',
+  }),
+  company({
+    slug: 'agnikul-cosmos', name: 'Agnikul Cosmos', logo: null, industry: 'SpaceTech', city: 'Chennai', founded: 2017,
+    founders: [
+      { name: 'Srinath Ravichandran', role: 'Co-founder & CEO', bio: 'Srinath Ravichandran co-founded Agnikul Cosmos to develop launch services for small satellites.' },
+      { name: 'Moin SPM', role: 'Co-founder', bio: 'Moin SPM co-founded Agnikul Cosmos and helped build its propulsion and launch-vehicle programme.' },
+    ],
+    summary: 'A space-technology company developing small launch vehicles and propulsion systems for placing small satellites in orbit.',
+    problem: 'Small satellite operators need flexible, dedicated access to launch rather than relying only on rideshare schedules.',
+    products: ['Agnibaan launch vehicle', 'AgniKul 3D-printed rocket engines', 'Small-satellite launch services'],
+    mission: 'Make access to space more responsive for small satellite missions.',
+    journey: 'Founded in Chennai in 2017, Agnikul has developed its launch-vehicle and propulsion programme with a focus on flexible small-satellite access.',
+    website: 'https://agnikul.in/',
+    socials: [
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/company/agnikul-cosmos/' },
+      { label: 'Instagram', href: 'https://www.instagram.com/agnikul/' },
+      { label: 'YouTube', href: 'https://www.youtube.com/@agnikulcosmos1404' },
+      { label: 'X', href: 'https://x.com/agnikulcosmos' },
+    ],
+    historyUrl: 'https://en.wikipedia.org/wiki/Agnikul_Cosmos',
+  }),
+];
+
+export const founderStories = [
+  {
+    name: 'Nithin Kamath', company: 'Zerodha', role: 'Co-founder & CEO',
+    bio: 'A trader before becoming a founder, Kamath built Zerodha around lower-cost market access, useful software and investor education.',
+    portrait: nithinPortrait,
+    source: 'https://zerodha.com/about/',
+    story: 'A practitioner’s view of brokerage shaped Zerodha’s focus on pricing clarity and tools built for self-directed investors.',
+  },
+  {
+    name: 'Nikhil Kamath', company: 'Zerodha', role: 'Co-founder',
+    bio: 'Nikhil Kamath co-founded Zerodha with his brother Nithin and helped build the company’s early trading business.',
+    portrait: nikhilPortrait,
+    source: 'https://zerodha.com/about/',
+    story: 'Zerodha’s co-founders built a technology-first brokerage around transparent pricing and products designed for self-directed investors.',
+  },
+  {
+    name: 'Falguni Nayar', company: 'Nykaa', role: 'Founder & CEO',
+    bio: 'After a career in investment banking, Nayar founded Nykaa and built a specialist beauty retailer spanning digital and physical commerce.',
+    source: 'https://en.wikipedia.org/wiki/Falguni_Nayar',
+    story: 'Nayar brought financial and operating experience to a consumer category where trusted curation and product discovery mattered.',
+  },
+  {
+    name: 'Deepinder Goyal', company: 'Zomato', role: 'Co-founder',
+    bio: 'Goyal co-founded a restaurant-discovery service that grew into a food ordering and delivery platform.',
+    source: 'https://en.wikipedia.org/wiki/Deepinder_Goyal',
+    story: 'An early insight into how colleagues searched for restaurant menus became the starting point for Zomato’s consumer food platform.',
+  },
+  {
+    name: 'Aman Gupta', company: 'boAt', role: 'Co-founder',
+    bio: 'Gupta co-founded boAt, an Indian consumer-electronics brand focused on audio and personal technology accessories.',
+    portrait: amanPortrait,
+    source: 'https://www.boat-lifestyle.com/',
+    story: 'boAt grew by focusing on everyday audio products and building a recognisable Indian consumer brand around them.',
+  },
+  {
+    name: 'Peyush Bansal', company: 'Lenskart', role: 'Co-founder & CEO',
+    bio: 'Bansal co-founded Lenskart to make eyewear easier to discover and buy, combining online retail with stores and eye-care services.',
+    portrait: peyushPortrait,
+    source: 'https://www.lenskart.com/corporate',
+    story: 'Lenskart paired technology-led product discovery with physical retail to address access and convenience in eyewear.',
+  },
+  {
+    name: 'Sachin Bansal', company: 'Flipkart', role: 'Co-founder',
+    bio: 'Sachin Bansal co-founded Flipkart and helped establish its early online-bookstore business.',
+    portrait: sachinPortrait,
+    source: 'https://en.wikipedia.org/wiki/Flipkart',
+    story: 'Flipkart began as an online bookstore in Bengaluru and expanded its marketplace, fulfilment and technology operations across India.',
+  },
+  {
+    name: 'Vidit Aatrey', company: 'Meesho', role: 'Co-founder & CEO',
+    bio: 'Vidit Aatrey co-founded Meesho to bring small businesses and individual sellers into digital commerce.',
+    portrait: viditPortrait,
+    source: 'https://www.meesho.com/',
+    story: 'Meesho evolved from social commerce into a marketplace focused on affordable shopping and a broad base of small sellers.',
+  },
+  {
+    name: 'Aadit Palicha', company: 'Zepto', role: 'Co-founder & CEO',
+    bio: 'Palicha co-founded Zepto with Kaivalya Vohra to develop a technology-led grocery and quick-commerce business.',
+    source: 'https://www.zepto.com/',
+    story: 'Zepto’s founding team built a local-inventory and fulfilment model for shoppers who want routine essentials delivered on demand.',
+  },
+  {
+    name: 'Kaivalya Vohra', company: 'Zepto', role: 'Co-founder & CTO',
+    bio: 'Vohra co-founded Zepto and helped build the technology and local-fulfilment systems behind its quick-commerce service.',
+    source: 'https://www.zepto.com/',
+    story: 'Zepto pairs a digital storefront with nearby inventory and delivery operations to serve routine grocery and household needs.',
+  },
+  {
+    name: 'Alakh Pandey', company: 'Physics Wallah', role: 'Co-founder',
+    bio: 'A teacher and online educator, Pandey co-founded Physics Wallah to make exam preparation available through digital and classroom learning.',
+    source: 'https://www.pw.live/',
+    story: 'Physics Wallah grew from Pandey’s online physics lessons into a learning company offering courses and preparation for multiple exams.',
+  },
+  {
+    name: 'Kunal Shah', company: 'CRED', role: 'Founder',
+    bio: 'Shah founded CRED, a membership platform that rewards eligible members for paying credit-card bills and offers related financial products.',
+    source: 'https://cred.club/',
+    story: 'CRED was built around a rewards-led approach to credit-card bill payments and has expanded into adjacent consumer-finance services.',
+  },
+  {
+    name: 'Harshil Mathur', company: 'Razorpay', role: 'Co-founder',
+    bio: 'Mathur co-founded Razorpay to simplify online payment acceptance and financial operations for Indian businesses.',
+    source: 'https://razorpay.com/',
+    story: 'Razorpay began with payment acceptance for businesses and expanded into a suite of payments and financial-management products.',
+  },
+  {
+    name: 'Vijay Shekhar Sharma', company: 'Paytm', role: 'Founder',
+    bio: 'Sharma founded One97 Communications, whose Paytm brand grew from mobile recharges into digital payments and financial services.',
+    portrait: vijayPortrait,
+    source: 'https://paytm.com/',
+    story: 'Paytm evolved from a mobile-recharge service into a consumer and merchant payments platform, later adding financial services.',
+  },
+  {
+    name: 'Tarun Mehta', company: 'Ather Energy', role: 'Co-founder',
+    bio: 'Mehta co-founded Ather Energy to develop electric two-wheelers alongside charging infrastructure and connected ownership services.',
+    source: 'https://www.atherenergy.com/',
+    story: 'Ather’s approach combines electric scooters with charging and software services designed around the ownership experience.',
+  },
+  {
+    name: 'Sridhar Vembu', company: 'Zoho', role: 'Founder',
+    bio: 'Vembu co-founded Zoho, a privately held software company whose cloud applications serve businesses across many functions.',
+    source: 'https://www.zoho.com/aboutus.html',
+    story: 'Zoho grew from business software roots into a broad suite of online tools while maintaining a privately held, product-led approach.',
+  },
+  {
+    name: 'Ritesh Agarwal', company: 'OYO', role: 'Founder',
+    bio: 'Agarwal founded OYO to organise and distribute accommodation from independent hotels through a technology platform.',
+    portrait: riteshPortrait,
+    source: 'https://en.wikipedia.org/wiki/Ritesh_Agarwal',
+    story: 'OYO began with the challenge of making fragmented budget accommodation easier to find and book.',
+  },
+];
+
+export const ecosystemHubs = [
+  { name: 'Bengaluru', region: 'Karnataka', matches: ['Bengaluru'] },
+  { name: 'Hyderabad', region: 'Telangana', matches: ['Hyderabad'] },
+  { name: 'Mumbai', region: 'Maharashtra', matches: ['Mumbai'] },
+  { name: 'Delhi NCR', region: 'Delhi · Gurugram · Noida', matches: ['Delhi', 'Gurugram', 'Noida'] },
+  { name: 'Chennai', region: 'Tamil Nadu', matches: ['Chennai'] },
+  { name: 'Pune', region: 'Maharashtra', matches: ['Pune'] },
+  { name: 'Ahmedabad', region: 'Gujarat', matches: ['Ahmedabad'] },
+];
+
+export const startupCategories = [
+  'Artificial Intelligence & Machine Learning',
+  'FinTech',
+  'EdTech',
+  'HealthTech',
+  'E-commerce',
+  'SaaS',
+  'FoodTech',
+  'Mobility & EV',
+  'SpaceTech',
+  'Agritech',
+  'DeepTech',
+  'Consumer Technology',
+];
