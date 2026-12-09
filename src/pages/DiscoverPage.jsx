@@ -1,18 +1,33 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'framer-motion';
 import {
-  AppWindow, ArrowDown, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit,
-  CalendarDays, CarFront, CheckCircle2, Compass, Cpu, ExternalLink, Globe,
-  Headphones, HeartPulse, LayoutGrid, List, MapPin, Rocket, Search, ShoppingBag,
-  Sparkles, Sprout, Utensils, WalletCards, X,
+  AppWindow, ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Bot, BrainCircuit,
+  CalendarDays, CarFront, CheckCircle2, Compass, Cpu, ExternalLink, Filter, Globe,
+  Headphones, HeartPulse, LayoutGrid, Leaf, List, MapPin, Rocket, Search, ShieldCheck,
+  ShoppingBag, Sparkles, Sprout, Utensils, WalletCards, X,
 } from 'lucide-react';
 import { PageShell } from '../components/Layout.jsx';
-import StartupCard, { CompanyMark } from '../components/StartupCard.jsx';
+import StartupCard, { BrandedMediaFallback, CompanyMark } from '../components/StartupCard.jsx';
 import FounderCarousel from '../components/FounderCarousel.jsx';
-import { startups, startupsBySlug } from '../data/startups.js';
+import StorytellingTimeline from '../components/StorytellingTimeline.jsx';
+import { startups } from '../data/startups.js';
+import { globalCompanies13 } from '../data/globalCompanies13.js';
 import { founders } from '../data/founders.js';
+import { investors } from '../data/investors.js';
+import { opportunities } from '../data/opportunities.js';
+import { insights } from '../data/insights.js';
 import { ecosystemHubs, startupCategories } from '../data/categories.js';
+import { imageManifest } from '../data/imageManifest.js';
+
+const discoverSubcategories = [
+  { label: 'Startups', to: '/discover/startups', desc: 'Indian & global ventures' },
+  { label: 'Companies', to: '/discover/companies', desc: 'Global tech benchmarks' },
+  { label: 'People', to: '/discover/people', desc: 'Founders & operators' },
+  { label: 'Products', to: '/discover/products', desc: 'Launches & tools' },
+  { label: 'Technologies', to: '/discover/technologies', desc: 'AI, cloud & deep tech' },
+  { label: 'Events', to: '/discover/events', desc: 'Demo days & summits' },
+];
 
 const categoryIcons = {
   'All Startups': Sparkles,
@@ -28,13 +43,12 @@ const categoryIcons = {
   Agritech: Sprout,
   DeepTech: Cpu,
   'Consumer Technology': Headphones,
+  Cybersecurity: ShieldCheck,
+  CleanTech: Leaf,
+  Robotics: Bot,
 };
 
-const editorialSpotlights = [
-  { label: 'Featured', badgeClass: '', slug: 'zerodha' },
-  { label: 'Trending', badgeClass: 'sl-badge-coral', slug: 'zepto' },
-  { label: 'Emerging SpaceTech', badgeClass: 'sl-badge-lavender', slug: 'agnikul-cosmos' },
-];
+const businessModels = ['All Models', 'B2B', 'B2C', 'SaaS', 'Marketplace', 'D2C'];
 
 function CountUpStat({ value, label }) {
   const ref = useRef(null);
@@ -64,30 +78,57 @@ function CountUpStat({ value, label }) {
   );
 }
 
-const heroFounders = [
-  { className: 'sl-tile-1', src: '/images/founders/nithin-kamath.jpg', name: 'Nithin Kamath', meta: 'Zerodha · FinTech' },
-  { className: 'sl-tile-2', src: '/images/founders/shashank-kumar.png', name: 'Shashank Kumar', meta: 'Razorpay · Payments' },
-  { className: 'sl-tile-3', src: '/images/founders/tarun-mehta.jpg', name: 'Tarun Mehta', meta: 'Ather Energy · EV' },
-  { className: 'sl-tile-4', src: '/images/founders/vidit-aatrey.webp', name: 'Vidit Aatrey', meta: 'Meesho' },
-  { className: 'sl-tile-5', src: '/images/founders/aadit-palicha.jpg', name: 'Aadit Palicha', meta: 'Zepto' },
-  { className: 'sl-tile-6', src: '/images/founders/srinath-ravichandran.webp', name: 'Srinath Ravichandran', meta: 'Agnikul' },
-];
+function GlobalLogo({ company }) {
+  const [useFavicon, setUseFavicon] = useState(!company.logoSlug);
+  const src = useFavicon
+    ? `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(company.website)}&sz=128`
+    : `https://cdn.simpleicons.org/${company.logoSlug}/3157F6`;
+
+  return (
+    <span className="sl-brand-icon" aria-hidden="true">
+      <img src={src} alt="" onError={() => { if (!useFavicon) setUseFavicon(true); }} />
+    </span>
+  );
+}
 
 export default function DiscoverPage() {
   const shouldReduceMotion = useReducedMotion();
+  const [searchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category');
+
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All Startups');
+  const [category, setCategory] = useState(
+    urlCategory && startupCategories.includes(urlCategory) ? urlCategory : 'All Startups'
+  );
   const [cityFilter, setCityFilter] = useState('All Cities');
   const [yearFilter, setYearFilter] = useState('All Years');
   const [stageFilter, setStageFilter] = useState('All Stages');
+  const [modelFilter, setModelFilter] = useState('All Models');
   const [sortBy, setSortBy] = useState('recent');
   const [viewMode, setViewMode] = useState('grid');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [selectedStartup, setSelectedStartup] = useState(null);
+
+  useEffect(() => {
+    if (urlCategory && startupCategories.includes(urlCategory)) {
+      setCategory(urlCategory);
+    }
+  }, [urlCategory]);
 
   const uniqueCities = useMemo(() => ['All Cities', ...Array.from(new Set(startups.map((s) => s.headquarters))).sort()], []);
   const uniqueStages = useMemo(() => ['All Stages', ...Array.from(new Set(startups.map((s) => s.fundingStage)))], []);
   const representedIndustriesCount = useMemo(() => new Set(startups.flatMap((s) => s.categories || [s.industry])).size, []);
-  const representedCitiesCount = useMemo(() => new Set(startups.map((s) => s.headquarters)).size, []);
+
+  const crossEntityMatches = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return null;
+    return {
+      founders: founders.filter((f) => f.name.toLowerCase().includes(q) || f.startup.toLowerCase().includes(q)).slice(0, 4),
+      investors: investors.filter((i) => i.name.toLowerCase().includes(q) || i.focus.toLowerCase().includes(q)).slice(0, 4),
+      opportunities: opportunities.filter((o) => o.title.toLowerCase().includes(q) || o.organisation.toLowerCase().includes(q)).slice(0, 4),
+      insights: insights.filter((a) => a.title.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)).slice(0, 4),
+    };
+  }, [query]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -96,16 +137,20 @@ export default function DiscoverPage() {
       if (category !== 'All Startups' && !cats.includes(category)) return false;
       if (cityFilter !== 'All Cities' && s.headquarters !== cityFilter) return false;
       if (stageFilter !== 'All Stages' && s.fundingStage !== stageFilter) return false;
+      if (modelFilter !== 'All Models' && !s.businessModel.toLowerCase().includes(modelFilter.toLowerCase())) return false;
       if (yearFilter === '1996-2010' && (s.foundedYear < 1996 || s.foundedYear > 2010)) return false;
       if (yearFilter === '2011-2015' && (s.foundedYear < 2011 || s.foundedYear > 2015)) return false;
       if (yearFilter === '2016-2025' && s.foundedYear < 2016) return false;
       if (!q) return true;
       const founderText = s.founders.map((f) => f.name).join(' ').toLowerCase();
+      const productText = (s.products || []).join(' ').toLowerCase();
       return (
         s.name.toLowerCase().includes(q)
         || s.industry.toLowerCase().includes(q)
         || s.headquarters.toLowerCase().includes(q)
         || s.description.toLowerCase().includes(q)
+        || s.problem.toLowerCase().includes(q)
+        || productText.includes(q)
         || founderText.includes(q)
       );
     });
@@ -115,7 +160,7 @@ export default function DiscoverPage() {
       if (sortBy === 'oldest') return a.foundedYear - b.foundedYear;
       return b.foundedYear - a.foundedYear;
     });
-  }, [query, category, cityFilter, yearFilter, stageFilter, sortBy]);
+  }, [query, category, cityFilter, yearFilter, stageFilter, modelFilter, sortBy]);
 
   const scrollToSection = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -127,26 +172,30 @@ export default function DiscoverPage() {
     setCityFilter('All Cities');
     setYearFilter('All Years');
     setStageFilter('All Stages');
+    setModelFilter('All Models');
     setSortBy('recent');
   };
 
   return (
     <PageShell>
-      {/* Hero */}
+      {/* 1. Bold Editorial Hero */}
       <section className="sl-discover-hero">
         <div className="sl-container">
           <div className="sl-discover-hero-grid">
             <motion.div
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.45 }}
             >
-              <span className="sl-eyebrow">India Startup Directory</span>
-              <h1 style={{ fontSize: 'clamp(36px, 4.6vw, 56px)', lineHeight: 1.07 }}>
-                Discover the Startups Shaping India’s Future.
+              <span className="sl-eyebrow">Discover · Explore · Connect</span>
+              <h1 style={{ fontSize: 'clamp(38px, 4.8vw, 58px)', lineHeight: 1.06 }}>
+                Discover the people and companies shaping tomorrow.
               </h1>
-              <p style={{ marginTop: 16, fontSize: 17, maxWidth: 560 }}>
-                Explore India’s most innovative startups, meet the founders behind them, understand their ideas, and discover the companies building tomorrow.
+              <p style={{ marginTop: 14, fontSize: 15, fontWeight: 700, color: 'var(--blue)' }} className="sl-mono">
+                DISCOVER. EXPLORE. CONNECT.
+              </p>
+              <p style={{ marginTop: 12, fontSize: 17, maxWidth: 560 }}>
+                Explore startups, investors, innovative products, technology companies, professionals, and startup events in one connected directory.
               </p>
 
               <div className="sl-discover-search-row">
@@ -156,118 +205,187 @@ export default function DiscoverPage() {
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search startups, founders, industries, or cities..."
+                    placeholder="Search startup, founder, industry, product, or city..."
                     aria-label="Search startups in hero"
                   />
                 </div>
-                <button type="button" className="sl-btn sl-btn-primary sl-btn-lg" onClick={() => scrollToSection('directory')}>
+                <button type="button" className="sl-btn sl-btn-primary sl-btn-lg" onClick={() => scrollToSection('india-directory')}>
                   Explore Startups <ArrowDown size={16} />
                 </button>
                 <button type="button" className="sl-btn sl-btn-secondary sl-btn-lg" onClick={() => scrollToSection('categories')}>
-                  Browse Categories
+                  Browse Industries
                 </button>
               </div>
 
-              <div className="sl-floating-logos">
-                {startups.slice(0, 6).map((s, i) => (
-                  <motion.button
-                    key={s.id}
-                    type="button"
-                    className="sl-floating-logo-chip"
-                    onClick={() => setSelectedStartup(s)}
-                    animate={shouldReduceMotion ? undefined : { y: [0, i % 2 === 0 ? -3 : 3, 0] }}
-                    transition={{ duration: 4 + i * 0.4, repeat: Infinity, ease: 'easeInOut' }}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    <img src={s.logoUrl || s.faviconUrl} alt="" />
-                    <span>{s.name}</span>
-                  </motion.button>
+              <div className="sl-logo-strip" style={{ marginTop: 26, paddingTop: 18 }}>
+                <span className="sl-logo-strip-label sl-mono">Global & Indian Marks</span>
+                {globalCompanies13.slice(0, 5).map((g) => (
+                  <a key={g.id} href={g.website} target="_blank" rel="noreferrer" className="sl-logo-pill">
+                    <GlobalLogo company={g} />
+                    <span>{g.name}</span>
+                  </a>
                 ))}
               </div>
+            </motion.div>
 
-              <div className="sl-stats-strip">
-                <CountUpStat value={startups.length} label="Startups Discovered" />
-                <CountUpStat value={representedIndustriesCount} label="Industries Represented" />
-                <CountUpStat value={representedCitiesCount} label="Cities Covered" />
-                <CountUpStat value={founders.length} label="Founder Profiles" />
+            {/* Right Column: Study Life Discover Hero + Subcategory Quick Tracks */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="sl-card"
+              style={{ padding: 14 }}
+            >
+              <div style={{ borderRadius: 12, overflow: 'hidden', aspectRatio: '16 / 10' }}>
+                <img
+                  src={imageManifest.heroes.discover.src}
+                  alt={imageManifest.heroes.discover.alt}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8, marginTop: 12 }}>
+                {discoverSubcategories.map((sub) => (
+                  <Link
+                    key={sub.to}
+                    to={sub.to}
+                    style={{ padding: 10, borderRadius: 10, background: 'var(--bg-secondary)', border: '1px solid var(--border)' }}
+                  >
+                    <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--navy)' }}>{sub.label}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 2 }}>{sub.desc}</div>
+                  </Link>
+                ))}
               </div>
             </motion.div>
-
-            <motion.div
-              className="sl-hero-collage"
-              initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.08 }}
-            >
-              {heroFounders.map((tile, idx) => (
-                <motion.div
-                  key={tile.name}
-                  className={`sl-collage-tile ${tile.className}`}
-                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.1 + idx * 0.05 }}
-                >
-                  <img src={tile.src} alt={tile.name} />
-                  <div className="sl-collage-caption">
-                    <div>
-                      <b>{tile.name}</b>
-                      <span>{tile.meta}</span>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
           </div>
+
+          <div className="sl-stats-strip">
+            <CountUpStat value={globalCompanies13.length} label="Global Benchmarks" />
+            <CountUpStat value={startups.length} label="Indian Startups" />
+            <CountUpStat value={representedIndustriesCount} label="Industries Covered" />
+            <CountUpStat value={founders.length} label="Founder Profiles" />
+          </div>
+
+          {crossEntityMatches && (
+            <div className="sl-card" style={{ padding: 20, marginTop: 24 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', color: 'var(--blue)', marginBottom: 12 }}>
+                Ecosystem Matches for “{query}”
+              </div>
+              <div className="sl-tags">
+                {crossEntityMatches.founders.map((f) => (
+                  <Link key={f.id} to={`/founders/${f.id}`} className="sl-tag">Founder: {f.name} ({f.startup})</Link>
+                ))}
+                {crossEntityMatches.investors.map((i) => (
+                  <Link key={i.id} to={`/investors/${i.id}`} className="sl-tag">Investor: {i.name}</Link>
+                ))}
+                {crossEntityMatches.opportunities.map((o) => (
+                  <Link key={o.id} to="/opportunities" className="sl-tag">Opportunity: {o.title}</Link>
+                ))}
+                {crossEntityMatches.insights.map((a) => (
+                  <Link key={a.id} to={`/insights/${a.id}`} className="sl-tag">Insight: {a.title}</Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Featured, Trending & Emerging Startups */}
-      <section className="sl-section sl-section-alt" style={{ padding: '56px 0' }}>
+      {/* 2. Global Companies Showcase (13 Companies) */}
+      <section className="sl-section sl-section-alt">
         <div className="sl-container">
-          <div style={{ marginBottom: 24 }}>
-            <span className="sl-eyebrow">Editorial Spotlight</span>
-            <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)' }}>Featured, Trending & Emerging Companies</h2>
+          <div className="sl-section-head">
+            <div>
+              <span className="sl-eyebrow">Global Technology Leaders (Distinct from Indian Startups)</span>
+              <h2>GLOBAL COMPANIES. EXTRAORDINARY IDEAS.</h2>
+              <p>
+                Explore the companies that changed how the world communicates, builds, works, travels and does business.
+              </p>
+            </div>
           </div>
-          <div className="sl-spotlight-grid">
-            {editorialSpotlights.map((item) => {
-              const s = startupsBySlug[item.slug];
-              if (!s) return null;
-              return (
-                <article
-                  key={s.id}
-                  className="sl-card"
-                  style={{ cursor: 'pointer' }}
-                  onClick={() => setSelectedStartup(s)}
-                >
-                  <div className="sl-card-media">
-                    <img src={s.image} alt={s.imageCaption || s.name} loading="lazy" />
-                    <span className={`sl-card-badge ${item.badgeClass}`}>{item.label}</span>
+
+          {/* Top 3 Featured Editorial Panels */}
+          <div className="sl-grid-3" style={{ marginBottom: 24 }}>
+            {globalCompanies13.slice(0, 3).map((c) => (
+              <article key={c.id} className="sl-card">
+                <div className="sl-card-media">
+                  {c.image ? (
+                    <img src={c.image} alt={`${c.name} — ${c.founders}`} loading="lazy" />
+                  ) : (
+                    <BrandedMediaFallback startup={{ name: c.name, headquarters: c.headquarters, logoUrl: c.logoSlug ? `https://cdn.simpleicons.org/${c.logoSlug}/3157F6` : null, faviconUrl: `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(c.website)}&sz=128` }} />
+                  )}
+                  <span className="sl-card-badge">{c.industry}</span>
+                </div>
+                <div className="sl-card-body">
+                  <div className="sl-brand-chip">
+                    <GlobalLogo company={c} />
+                    <h3 className="sl-card-title">{c.name}</h3>
                   </div>
-                  <div className="sl-card-body">
+                  <p className="sl-card-desc">{c.description}</p>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                    <strong style={{ color: 'var(--text-primary)' }}>Product:</strong> {c.product}
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>
+                    <strong style={{ color: 'var(--text-primary)' }}>Founders:</strong> {c.founders}
+                  </div>
+                  <a href={c.website} target="_blank" rel="noreferrer" className="sl-btn sl-btn-soft sl-btn-sm" style={{ marginTop: 'auto' }}>
+                    Explore Company <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Remaining 10 Global Companies in Clean Editorial Grid */}
+          <div className="sl-grid-2">
+            {globalCompanies13.slice(3).map((c) => (
+              <article key={c.id} className="sl-card" style={{ padding: 20, flexDirection: 'row', gap: 18, alignItems: 'center' }}>
+                <div style={{ width: 92, height: 92, borderRadius: 14, overflow: 'hidden', border: '1px solid var(--border)', flexShrink: 0, background: 'var(--soft-blue)', display: 'grid', placeItems: 'center' }}>
+                  {c.image ? (
+                    <img src={c.image} alt={`${c.name} — ${c.founders}`} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 20%' }} loading="lazy" />
+                  ) : (
+                    <img
+                      src={c.logoSlug ? `https://cdn.simpleicons.org/${c.logoSlug}/3157F6` : `https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(c.website)}&sz=128`}
+                      alt={`${c.name} logo`}
+                      style={{ width: 40, height: 40, objectFit: 'contain' }}
+                    />
+                  )}
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                     <div className="sl-brand-chip">
-                      <CompanyMark startup={s} />
-                      <h3 className="sl-card-title">{s.name}</h3>
+                      <GlobalLogo company={c} />
+                      <h3 style={{ fontSize: 18 }}>{c.name}</h3>
                     </div>
-                    <p className="sl-card-desc">{s.description}</p>
-                    <div className="sl-card-meta">
-                      <span className="sl-mono">{s.industry}</span>
-                      <span>·</span>
-                      <span className="sl-mono">{s.headquarters}</span>
-                    </div>
+                    <span className="sl-tag sl-mono" style={{ fontSize: 10.5 }}>{c.industry}</span>
                   </div>
-                </article>
-              );
-            })}
+                  <p style={{ fontSize: 13.5, color: 'var(--text-secondary)', marginTop: 6 }}>{c.description}</p>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 10, gap: 10, flexWrap: 'wrap' }}>
+                    <span className="sl-mono" style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>{c.founders}</span>
+                    <a href={c.website} target="_blank" rel="noreferrer" style={{ fontSize: 13, fontWeight: 600, color: 'var(--blue)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                      Explore Company <ArrowUpRight size={13} />
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Categories & Directory */}
-      <section id="directory" className="sl-section">
+      {/* 3 & 4. India's Next Generation of Innovation (Directory) */}
+      <section id="india-directory" className="sl-section">
         <div className="sl-container">
+          <div className="sl-section-head">
+            <div>
+              <span className="sl-eyebrow">Indian Startup Directory</span>
+              <h2>INDIA’S NEXT GENERATION OF INNOVATION</h2>
+              <p>
+                Meet the ambitious Indian startups building new products, solving real problems and creating the next generation of global businesses.
+              </p>
+            </div>
+          </div>
+
           <div id="categories" style={{ marginBottom: 24 }}>
-            <span className="sl-eyebrow">Explore by Category</span>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {startupCategories.map((cat) => {
                 const Icon = categoryIcons[cat] || Sparkles;
                 const active = category === cat;
@@ -287,19 +405,28 @@ export default function DiscoverPage() {
           </div>
 
           <div className="sl-filter-panel">
-            <div className="sl-filter-selects">
-              <div className="sl-search-box" style={{ maxWidth: 'none' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+              <div className="sl-search-box" style={{ maxWidth: 420 }}>
                 <Search size={16} />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Filter by startup, founder, or keyword..."
+                  placeholder="Filter by startup, founder, product, or technology..."
                   aria-label="Filter startups"
                   style={{ height: 42 }}
                 />
               </div>
+              <button
+                type="button"
+                className="sl-btn sl-btn-secondary sl-btn-sm"
+                onClick={() => setMobileFiltersOpen((v) => !v)}
+              >
+                <Filter size={14} /> {mobileFiltersOpen ? 'Hide Filters' : 'Filters & Sort'}
+              </button>
+            </div>
 
+            <div className="sl-filter-selects" style={{ display: mobileFiltersOpen ? 'grid' : undefined }}>
               <select className="sl-select" value={cityFilter} onChange={(e) => setCityFilter(e.target.value)} aria-label="Filter by city">
                 {uniqueCities.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
@@ -311,8 +438,12 @@ export default function DiscoverPage() {
                 <option value="2016-2025">2016 – Present</option>
               </select>
 
-              <select className="sl-select" value={stageFilter} onChange={(e) => setStageFilter(e.target.value)} aria-label="Filter by funding stage">
+              <select className="sl-select" value={stageFilter} onChange={(e) => setStageFilter(e.target.value)} aria-label="Filter by startup stage">
                 {uniqueStages.map((st) => <option key={st} value={st}>{st}</option>)}
+              </select>
+
+              <select className="sl-select" value={modelFilter} onChange={(e) => setModelFilter(e.target.value)} aria-label="Filter by business model">
+                {businessModels.map((m) => <option key={m} value={m}>{m}</option>)}
               </select>
 
               <select className="sl-select" value={sortBy} onChange={(e) => setSortBy(e.target.value)} aria-label="Sort startups">
@@ -324,8 +455,8 @@ export default function DiscoverPage() {
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontSize: 13.5, color: 'var(--text-secondary)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                <span className="sl-mono">Showing <strong style={{ color: 'var(--text-primary)' }}>{filtered.length}</strong> of {startups.length} startups</span>
-                {(query || category !== 'All Startups' || cityFilter !== 'All Cities' || yearFilter !== 'All Years' || stageFilter !== 'All Stages') && (
+                <span className="sl-mono">Showing <strong style={{ color: 'var(--text-primary)' }}>{filtered.length}</strong> of {startups.length} Indian startups</span>
+                {(query || category !== 'All Startups' || cityFilter !== 'All Cities' || yearFilter !== 'All Years' || stageFilter !== 'All Stages' || modelFilter !== 'All Models') && (
                   <button type="button" onClick={resetAll} style={{ background: 'none', border: 0, color: 'var(--blue)', fontWeight: 600, cursor: 'pointer' }}>
                     Reset all filters
                   </button>
@@ -333,18 +464,10 @@ export default function DiscoverPage() {
               </div>
 
               <div className="sl-view-toggle" role="group" aria-label="View mode">
-                <button
-                  type="button"
-                  className={`sl-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
-                  onClick={() => setViewMode('grid')}
-                >
+                <button type="button" className={`sl-view-btn ${viewMode === 'grid' ? 'active' : ''}`} onClick={() => setViewMode('grid')}>
                   <LayoutGrid size={14} /> GRID
                 </button>
-                <button
-                  type="button"
-                  className={`sl-view-btn ${viewMode === 'list' ? 'active' : ''}`}
-                  onClick={() => setViewMode('list')}
-                >
+                <button type="button" className={`sl-view-btn ${viewMode === 'list' ? 'active' : ''}`} onClick={() => setViewMode('list')}>
                   <List size={14} /> LIST
                 </button>
               </div>
@@ -363,7 +486,7 @@ export default function DiscoverPage() {
                 {filtered.map((s) => (
                   <article key={s.id} className="sl-list-row">
                     <div className="sl-list-thumb">
-                      <img src={s.image} alt={s.imageCaption || s.name} loading="lazy" />
+                      {s.image ? <img src={s.image} alt={s.imageCaption || s.name} loading="lazy" /> : <BrandedMediaFallback startup={s} />}
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
@@ -379,7 +502,7 @@ export default function DiscoverPage() {
                         <span>· Founded {s.foundedYear}</span>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 150 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, minWidth: 168 }}>
                       <button type="button" className="sl-btn sl-btn-soft sl-btn-sm" onClick={() => setSelectedStartup(s)}>
                         View Details <ArrowRight size={14} />
                       </button>
@@ -403,22 +526,22 @@ export default function DiscoverPage() {
         </div>
       </section>
 
-      {/* Founder Stories Carousel */}
+      {/* 6. THE PEOPLE BEHIND THE IDEAS (Continuous Founder Carousel) */}
       <FounderCarousel />
 
-      {/* Indian Startup Ecosystem Hubs */}
+      {/* 7. FROM A SMALL IDEA TO A GLOBAL COMPANY (Interactive Storytelling Timeline) */}
+      <StorytellingTimeline />
+
+      {/* Startups by City */}
       <section className="sl-section">
         <div className="sl-container">
           <div className="sl-section-head">
             <div>
-              <span className="sl-eyebrow">Indian Startup Ecosystem</span>
+              <span className="sl-eyebrow">Startups by City</span>
               <h2>Explore India’s Innovation Hubs</h2>
-              <p>
-                Discover the cities driving India’s startup creation—from Bengaluru and Delhi NCR to Mumbai, Chennai, Hyderabad, Pune, and Ahmedabad.
-              </p>
+              <p>Discover startups headquartered in Bengaluru, Delhi NCR, Mumbai, Chennai, Hyderabad, Pune, and Ahmedabad.</p>
             </div>
           </div>
-
           <div className="sl-grid-3">
             {ecosystemHubs.map((hub, idx) => {
               const hubStartups = startups.filter((s) => {
@@ -445,20 +568,14 @@ export default function DiscoverPage() {
                     {hubStartups.length > 0 && (
                       <div className="sl-tags" style={{ marginTop: 6 }}>
                         {hubStartups.map((hs) => (
-                          <button
-                            key={hs.id}
-                            type="button"
-                            className="sl-tag"
-                            style={{ cursor: 'pointer' }}
-                            onClick={() => setSelectedStartup(hs)}
-                          >
+                          <button key={hs.id} type="button" className="sl-tag" style={{ cursor: 'pointer' }} onClick={() => setSelectedStartup(hs)}>
                             {hs.name}
                           </button>
                         ))}
                       </div>
                     )}
                     <div className="sl-card-meta">
-                      <span className="sl-mono"><Compass size={13} /> {hubStartups.length > 0 ? `${hubStartups.length} featured startups` : 'Emerging hub'}</span>
+                      <span className="sl-mono"><Compass size={13} /> {hubStartups.length > 0 ? `${hubStartups.length} profiled startups` : 'Emerging hub'}</span>
                     </div>
                   </div>
                 </motion.article>
@@ -471,13 +588,7 @@ export default function DiscoverPage() {
       {/* Startup Details Modal */}
       <AnimatePresence>
         {selectedStartup && (
-          <motion.div
-            className="sl-modal-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedStartup(null)}
-          >
+          <motion.div className="sl-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedStartup(null)}>
             <motion.div
               className="sl-modal"
               role="dialog"
@@ -495,6 +606,7 @@ export default function DiscoverPage() {
                     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
                       <span className="sl-eyebrow" style={{ marginBottom: 0 }}>{selectedStartup.industry}</span>
                       <span className="sl-tag sl-tag-lavender sl-mono">{selectedStartup.fundingStage}</span>
+                      <span className="sl-tag sl-mono">{selectedStartup.businessModel}</span>
                     </div>
                     <h2 style={{ fontSize: 32 }}>{selectedStartup.name}</h2>
                   </div>
@@ -505,11 +617,11 @@ export default function DiscoverPage() {
               </div>
 
               <div style={{ borderRadius: 16, overflow: 'hidden', border: '1px solid var(--border)', aspectRatio: '16 / 9', marginBottom: 20 }}>
-                <img
-                  src={selectedStartup.image}
-                  alt={selectedStartup.imageCaption || selectedStartup.name}
-                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 22%' }}
-                />
+                {selectedStartup.image ? (
+                  <img src={selectedStartup.image} alt={selectedStartup.imageCaption || selectedStartup.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 22%' }} />
+                ) : (
+                  <BrandedMediaFallback startup={selectedStartup} />
+                )}
               </div>
 
               <p style={{ fontSize: 15.5, color: 'var(--text-primary)', lineHeight: 1.7 }}>{selectedStartup.description}</p>
@@ -523,7 +635,7 @@ export default function DiscoverPage() {
               </div>
 
               <div style={{ marginTop: 22 }}>
-                <h3 style={{ fontSize: 16, marginBottom: 8 }}>Mission & Products</h3>
+                <h3 style={{ fontSize: 16, marginBottom: 8 }}>What They Build</h3>
                 <p style={{ fontSize: 14 }}>{selectedStartup.mission}</p>
                 <div className="sl-tags" style={{ marginTop: 10 }}>
                   {selectedStartup.products.map((p) => <span key={p} className="sl-tag sl-tag-lavender">{p}</span>)}
@@ -542,27 +654,6 @@ export default function DiscoverPage() {
                 </ul>
               </div>
 
-              <div style={{ marginTop: 22 }}>
-                <h3 style={{ fontSize: 16, marginBottom: 12 }}>Founders</h3>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
-                  {selectedStartup.founders.map((f) => (
-                    <div key={f.id || f.name} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: 12, borderRadius: 12, border: '1px solid var(--border)', background: 'var(--bg-secondary)' }}>
-                      {f.image ? (
-                        <img src={f.image} alt={f.name} style={{ width: 52, height: 52, borderRadius: 12, objectFit: 'cover', objectPosition: 'center 20%', flexShrink: 0 }} />
-                      ) : (
-                        <div className="sl-initials-fallback" style={{ width: 52, height: 52, borderRadius: 12, fontSize: 18, flexShrink: 0 }}>
-                          {f.name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2).toUpperCase()}
-                        </div>
-                      )}
-                      <div>
-                        <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--text-primary)' }}>{f.name}</div>
-                        <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{f.role}</div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
               <div style={{ marginTop: 24, paddingTop: 16, borderTop: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
                 <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                   {selectedStartup.sourceUrls.map((src) => (
@@ -572,7 +663,7 @@ export default function DiscoverPage() {
                   ))}
                 </div>
                 <Link className="sl-btn sl-btn-primary sl-btn-sm" to={`/startups/${selectedStartup.slug}`}>
-                  Open Full Profile Page <ArrowRight size={14} />
+                  Open Full Company Profile <ArrowRight size={14} />
                 </Link>
               </div>
             </motion.div>

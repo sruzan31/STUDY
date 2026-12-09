@@ -1,287 +1,525 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
-  AppWindow, ArrowRight, BookOpen, BrainCircuit, CarFront, Compass, Cpu,
-  Headphones, HeartPulse, Rocket, ShoppingBag, Sparkles, Sprout, Utensils, WalletCards,
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Building2,
+  Calendar,
+  Compass,
+  Cpu,
+  GraduationCap,
+  Layers,
+  MessageSquare,
+  Rocket,
+  Sparkles,
+  Users,
+  WalletCards,
 } from 'lucide-react';
 import { PageShell } from '../components/Layout.jsx';
+import GlobalLogoMarquee from '../components/GlobalLogoMarquee.jsx';
 import IndiaHeroMap from '../components/IndiaHeroMap.jsx';
-import OrbitGallery3D from '../components/OrbitGallery3D.jsx';
-import StartupCard from '../components/StartupCard.jsx';
 import FounderCarousel from '../components/FounderCarousel.jsx';
+import GoldenStartupFund from '../components/GoldenStartupFund.jsx';
+import StartupCard from '../components/StartupCard.jsx';
+import {
+  EcosystemDataCharts,
+  EcosystemNetworkDiagram,
+  InteractiveStartupJourney7Stage,
+  PageTransition,
+  Reveal,
+  SectionHeader,
+} from '../components/StudyLifeMotion.jsx';
+import { imageManifest } from '../data/imageManifest.js';
 import { startups } from '../data/startups.js';
-import { founders } from '../data/founders.js';
-import { ecosystemHubs, startupCategories } from '../data/categories.js';
+import { investors } from '../data/investors.js';
+import { fundingPrograms } from '../data/fundingPrograms.js';
+import { opportunities } from '../data/opportunities.js';
+import { knowledgeItems } from '../data/knowledgeCenter.js';
 import { insights } from '../data/insights.js';
+import { communityPostsSeed, ecosystemEventsSeed } from '../data/ecosystemExtensions.js';
 
-const categoryIcons = {
-  'Artificial Intelligence & Machine Learning': BrainCircuit,
-  FinTech: WalletCards,
-  EdTech: BookOpen,
-  HealthTech: HeartPulse,
-  'E-commerce': ShoppingBag,
-  SaaS: AppWindow,
-  FoodTech: Utensils,
-  'Mobility & EV': CarFront,
-  SpaceTech: Rocket,
-  Agritech: Sprout,
-  DeepTech: Cpu,
-  'Consumer Technology': Headphones,
-};
+const ecosystemModules = [
+  {
+    title: 'Startup discovery',
+    to: '/discover/startups',
+    icon: Rocket,
+    image: imageManifest.heroes.startups.src,
+    alt: imageManifest.heroes.startups.alt,
+    desc: 'Explore verified startups by industry, funding stage, product model, and city hub.',
+    action: 'Explore startups',
+  },
+  {
+    title: 'Investor discovery',
+    to: '/investors',
+    icon: WalletCards,
+    image: imageManifest.heroes.investors.src,
+    alt: imageManifest.heroes.investors.alt,
+    desc: 'Browse angel networks, seed funds, and venture capital firms with real thesis metadata.',
+    action: 'Discover investors',
+  },
+  {
+    title: 'Funding and grants',
+    to: '/funding',
+    icon: Sparkles,
+    image: imageManifest.categories.grants.src,
+    alt: imageManifest.categories.grants.alt,
+    desc: 'Access DPIIT grants, MeitY programs, accelerators, and pre-seed capital pathways.',
+    action: 'Find funding',
+  },
+  {
+    title: 'Jobs and internships',
+    to: '/opportunities/jobs',
+    icon: BriefcaseBusiness,
+    image: imageManifest.categories.jobs.src,
+    alt: imageManifest.categories.jobs.alt,
+    desc: 'Discover engineering, design, and fellowship opportunities at fast-moving startups.',
+    action: 'Browse roles',
+  },
+  {
+    title: 'Business services',
+    to: '/community',
+    icon: Building2,
+    image: imageManifest.categories.offices.src,
+    alt: imageManifest.categories.offices.alt,
+    desc: 'Compare legal, incorporation, cloud credits, finance, and compliance partners.',
+    action: 'Explore services',
+  },
+  {
+    title: 'Product discovery',
+    to: '/discover/products',
+    icon: Layers,
+    image: imageManifest.categories.saas.src,
+    alt: imageManifest.categories.saas.alt,
+    desc: 'Inspect newly launched SaaS tools, AI infrastructure, and developer products.',
+    action: 'Discover products',
+  },
+  {
+    title: 'Mentorship',
+    to: '/opportunities/mentorship',
+    icon: GraduationCap,
+    image: imageManifest.categories.mentorship.src,
+    alt: imageManifest.categories.mentorship.alt,
+    desc: 'Connect with experienced domain operators, technical architects, and advisors.',
+    action: 'Meet mentors',
+  },
+  {
+    title: 'Startup community',
+    to: '/community',
+    icon: MessageSquare,
+    image: imageManifest.heroes.community.src,
+    alt: imageManifest.heroes.community.alt,
+    desc: 'Join founder Q&A, product launch discussions, and ecosystem meetups.',
+    action: 'Join community',
+  },
+];
 
-const featuredStartups = startups.slice(0, 6);
-const displayCategories = startupCategories.filter((c) => c !== 'All Startups');
+const techDiscoveries = [
+  {
+    title: 'Artificial Intelligence & ML',
+    to: '/startups/ai',
+    image: imageManifest.categories.ai.src,
+    alt: imageManifest.categories.ai.alt,
+    desc: 'Applied AI workflows, compute infrastructure, and enterprise automation.',
+  },
+  {
+    title: 'FinTech & Digital Rails',
+    to: '/startups/fintech',
+    image: imageManifest.categories.fintech.src,
+    alt: imageManifest.categories.fintech.alt,
+    desc: 'UPI infrastructure, brokerage platforms, and real-time merchant settlement.',
+  },
+  {
+    title: 'CleanTech & EV Mobility',
+    to: '/startups/cleantech',
+    image: imageManifest.categories.cleantech.src,
+    alt: imageManifest.categories.cleantech.alt,
+    desc: 'Connected electric vehicles, battery intelligence, and charging networks.',
+  },
+  {
+    title: 'HealthTech & Bio-Innovation',
+    to: '/startups/healthtech',
+    image: imageManifest.categories.healthtech.src,
+    alt: imageManifest.categories.healthtech.alt,
+    desc: 'Clinical diagnostics, biotechnology research, and digital care platforms.',
+  },
+];
 
 export default function HomePage() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const scrollToLandscape = () => {
-    document.getElementById('landscape')?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const reduced = useReducedMotion();
+  const trendingStartups = startups.slice(0, 6);
+  const featuredInvestors = investors.slice(0, 4);
+  const featuredFunding = fundingPrograms.slice(0, 4);
+  const featuredOpportunities = opportunities.slice(0, 4);
 
   return (
     <PageShell>
-      {/* FIRST SCREEN: Animated India Map Hero */}
-      <section className="sl-india-hero">
-        <div className="sl-container">
-          <motion.div
-            className="sl-india-hero-head"
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="sl-eyebrow">India’s Startup Ecosystem</span>
-            <h1>India’s Next Big Ideas Start Here.</h1>
-            <p>
-              Explore the founders, startups, innovations, and opportunities shaping India’s entrepreneurial future.
-            </p>
-            <div className="sl-india-hero-actions">
-              <Link className="sl-btn sl-btn-primary sl-btn-lg" to="/discover">
-                Explore Startups <ArrowRight size={17} />
-              </Link>
-              <button type="button" className="sl-btn sl-btn-secondary sl-btn-lg" onClick={scrollToLandscape}>
-                <Compass size={16} /> Explore the Ecosystem
-              </button>
-            </div>
-          </motion.div>
+      <PageTransition>
+        {/* 1. HERO SECTION + INTERACTIVE INDIA STARTUP HUBS MAP */}
+        <section className="sl-hero">
+          <div className="sl-container">
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24, marginBottom: 28 }}>
+              <div style={{ maxWidth: 680 }}>
+                <span className="sl-eyebrow">GEOGRAPHIC ECOSYSTEM · STUDY LIFE</span>
+                <h1 className="sl-h1" style={{ marginTop: 14 }}>
+                  Explore India&apos;s Startup Hubs
+                </h1>
+                <p style={{ fontSize: 18, marginTop: 14, maxWidth: 600, lineHeight: 1.65 }}>
+                  Discover India&apos;s growing startup ecosystem, explore regional innovation hubs and find the companies building the future.
+                </p>
+              </div>
 
-          <IndiaHeroMap />
-        </div>
-      </section>
-
-      {/* 1. India's Startup Landscape */}
-      <section id="landscape" className="sl-section sl-section-alt">
-        <div className="sl-container">
-          <div className="sl-section-head">
-            <div>
-              <span className="sl-eyebrow">1 · India’s Startup Landscape</span>
-              <h2>A Connected Innovation Economy</h2>
-              <p>
-                From bootstrapped Bengaluru brokerages and Chennai global SaaS leaders to IIT-incubated SpaceTech and electric mobility—explore verified profiles across India.
-              </p>
-            </div>
-          </div>
-
-          <div className="sl-stats-strip" style={{ marginTop: 0, marginBottom: 36 }}>
-            <div className="sl-stat-box">
-              <strong>{startups.length}</strong>
-              <span className="sl-mono">Verified Startups</span>
-            </div>
-            <div className="sl-stat-box">
-              <strong>{founders.length}</strong>
-              <span className="sl-mono">Founder Profiles</span>
-            </div>
-            <div className="sl-stat-box">
-              <strong>10</strong>
-              <span className="sl-mono">Mapped Startup Hubs</span>
-            </div>
-            <div className="sl-stat-box">
-              <strong>{displayCategories.length}</strong>
-              <span className="sl-mono">Industry Sectors</span>
-            </div>
-          </div>
-        </div>
-
-        <OrbitGallery3D />
-      </section>
-
-      {/* 2. Explore Startup Hubs */}
-      <section className="sl-section">
-        <div className="sl-container">
-          <div className="sl-section-head">
-            <div>
-              <span className="sl-eyebrow">2 · Explore Startup Hubs</span>
-              <h2>Cities Driving India’s Growth</h2>
-              <p>
-                Discover regional talent pools, sector strengths, and flagship companies across India’s major startup clusters.
-              </p>
-            </div>
-            <Link className="sl-btn sl-btn-secondary" to="/discover">
-              Browse by city <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="sl-grid-3">
-            {ecosystemHubs.slice(0, 6).map((hub, idx) => (
-              <motion.article
-                key={hub.id}
-                className="sl-card"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.35, delay: idx * 0.04 }}
-              >
-                <div className="sl-card-media">
-                  <img src={hub.image} alt={`${hub.city}, ${hub.state}`} loading="lazy" />
-                  <span className="sl-card-badge">{hub.state}</span>
-                </div>
-                <div className="sl-card-body">
-                  <h3 className="sl-card-title">{hub.city}</h3>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--blue)' }}>{hub.focus}</div>
-                  <p className="sl-card-desc">{hub.summary}</p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Featured Indian Startups */}
-      <section className="sl-section sl-section-alt">
-        <div className="sl-container">
-          <div className="sl-section-head">
-            <div>
-              <span className="sl-eyebrow">3 · Featured Indian Startups</span>
-              <h2>Companies Defining Modern India</h2>
-              <p>
-                Verified profiles of Indian startups with authentic company imagery, logos, founders, and products.
-              </p>
-            </div>
-            <Link className="sl-btn sl-btn-primary" to="/discover">
-              View all {startups.length} startups <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="sl-grid-3">
-            {featuredStartups.map((startup, idx) => (
-              <StartupCard key={startup.id} startup={startup} index={idx} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Meet the Founders */}
-      <FounderCarousel />
-
-      {/* 5. Startup Categories */}
-      <section className="sl-section">
-        <div className="sl-container">
-          <div className="sl-section-head">
-            <div>
-              <span className="sl-eyebrow">5 · Startup Categories</span>
-              <h2>Explore Across Sectors</h2>
-              <p>
-                Browse Indian startups building in AI, FinTech, SaaS, HealthTech, EdTech, DeepTech, Mobility & EV, and SpaceTech.
-              </p>
-            </div>
-            <Link className="sl-btn sl-btn-secondary" to="/discover">
-              Open Directory <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="sl-grid-4">
-            {displayCategories.map((cat) => {
-              const Icon = categoryIcons[cat] || Sparkles;
-              const count = startups.filter((s) => (s.categories || [s.industry]).includes(cat)).length;
-              return (
-                <Link
-                  key={cat}
-                  to="/discover"
-                  className="sl-card"
-                  style={{ padding: 20, gap: 10 }}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+                <Link to="/discover" className="sl-btn sl-btn-primary">
+                  Explore the ecosystem <ArrowRight size={17} />
+                </Link>
+                <button
+                  type="button"
+                  className="sl-btn sl-btn-secondary"
+                  onClick={() => document.getElementById('india-city-chips')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
                 >
-                  <div style={{ width: 38, height: 38, borderRadius: 10, background: 'var(--soft-blue)', color: 'var(--blue)', display: 'grid', placeItems: 'center' }}>
-                    <Icon size={18} />
+                  Browse by City
+                </button>
+                <Link to="/dashboard" className="sl-btn sl-btn-secondary">
+                  Build your startup
+                </Link>
+              </div>
+            </div>
+
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42 }}
+            >
+              <IndiaHeroMap />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Global Logo Benchmarks Marquee */}
+        <GlobalLogoMarquee />
+
+        {/* 2. ECOSYSTEM SECTION (8 feature cards) */}
+        <section className="sl-section sl-section-alt">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="The Study Life Platform"
+              title="Eight connected modules for every stage of company building"
+              subtitle="Every card opens a dedicated landing page with verified records, tailored tools, and next actions."
+              action={<Link to="/discover" className="sl-btn sl-btn-secondary sl-btn-sm">Explore full directory</Link>}
+            />
+            <Reveal>
+              <div className="sl-grid-4">
+                {ecosystemModules.map((mod) => {
+                  const Icon = mod.icon;
+                  return (
+                    <Link
+                      key={mod.title}
+                      to={mod.to}
+                      className="sl-card"
+                      style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+                    >
+                      <div style={{ aspectRatio: '16 / 9', overflow: 'hidden', background: 'var(--bg-muted)' }}>
+                        <img
+                          src={mod.image}
+                          alt={mod.alt}
+                          loading="lazy"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 260ms ease' }}
+                        />
+                      </div>
+                      <div style={{ padding: 18, display: 'flex', flexDirection: 'column', gap: 8, flex: 1 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ width: 30, height: 30, borderRadius: 8, background: 'var(--soft-blue)', color: 'var(--blue)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                            <Icon size={16} />
+                          </span>
+                          <h3 style={{ fontSize: 17 }}>{mod.title}</h3>
+                        </div>
+                        <p style={{ fontSize: 13.5, lineHeight: 1.55 }}>{mod.desc}</p>
+                        <div style={{ marginTop: 'auto', paddingTop: 6, fontSize: 13, fontWeight: 700, color: 'var(--blue)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                          {mod.action} <ArrowRight size={14} />
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Interactive Startup Journey (7 Stages) */}
+        <InteractiveStartupJourney7Stage />
+
+        {/* Dynamic Ecosystem Network + Data Charts */}
+        <section className="sl-section">
+          <div className="sl-container" style={{ display: 'flex', flexDirection: 'column', gap: 28 }}>
+            <Reveal>
+              <EcosystemNetworkDiagram />
+            </Reveal>
+            <Reveal delay={0.05}>
+              <EcosystemDataCharts />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 3. TRENDING STARTUPS */}
+        <section className="sl-section">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="Trending Startups"
+              title="Companies shaping India's digital and industrial economy"
+              subtitle="Verified company profiles with real founders, products, headquarters, and stage data."
+              action={<Link to="/startups" className="sl-btn sl-btn-secondary sl-btn-sm">View all {startups.length} startups</Link>}
+            />
+            <div className="sl-grid-3">
+              {trendingStartups.map((s) => (
+                <StartupCard key={s.slug} startup={s} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. FEATURED INVESTORS */}
+        <section className="sl-section sl-section-alt">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="Featured Investors"
+              title="Venture capital firms and angel networks"
+              subtitle="Search investors by stage focus, sector thesis, and headquarters."
+              action={<Link to="/investors" className="sl-btn sl-btn-secondary sl-btn-sm">All investors</Link>}
+            />
+            <div className="sl-grid-2">
+              {featuredInvestors.map((inv) => (
+                <Link key={inv.slug} to={`/investors/${inv.slug}`} className="sl-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="sl-badge sl-badge-indigo">{inv.type}</span>
+                    <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--text-secondary)' }}>{inv.stageFocus}</span>
                   </div>
-                  <div style={{ fontWeight: 600, fontSize: 15, color: 'var(--text-primary)' }}>{cat}</div>
-                  <div className="sl-mono" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                    {count > 0 ? `${count} verified ${count === 1 ? 'startup' : 'startups'}` : 'Explore sector'}
+                  <h3 style={{ fontSize: 19 }}>{inv.name}</h3>
+                  <p style={{ fontSize: 14 }}>{inv.thesis}</p>
+                  <div style={{ fontSize: 13, color: 'var(--blue)', fontWeight: 600, marginTop: 'auto' }}>
+                    {inv.sectorFocus} · {inv.hq} →
                   </div>
                 </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Ecosystem Insights */}
-      <section className="sl-section sl-section-alt">
-        <div className="sl-container">
-          <div className="sl-section-head">
-            <div>
-              <span className="sl-eyebrow">6 · Ecosystem Insights</span>
-              <h2>Research & Founder Playbooks</h2>
-              <p>
-                Verified case studies on Digital Public Infrastructure, bootstrapped profitability, quick commerce, and global SaaS.
-              </p>
+              ))}
             </div>
-            <Link className="sl-btn sl-btn-secondary" to="/insights">
-              All Insights <ArrowRight size={16} />
-            </Link>
           </div>
+        </section>
 
-          <div className="sl-grid-3">
-            {insights.slice(0, 3).map((article, idx) => (
-              <motion.article
-                key={article.id}
-                className="sl-card"
-                initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.35, delay: idx * 0.05 }}
-              >
-                <div className="sl-card-media">
-                  <img src={article.image} alt={article.title} loading="lazy" />
-                  <span className="sl-card-badge">{article.category}</span>
-                </div>
-                <div className="sl-card-body">
-                  <h3 className="sl-card-title">{article.title}</h3>
-                  <p className="sl-card-desc">{article.summary}</p>
-                  <div className="sl-card-meta">
-                    <span className="sl-mono">{article.readTime}</span>
-                    <Link to={`/insights/${article.id}`} style={{ marginLeft: 'auto', color: 'var(--blue)', fontWeight: 600 }}>
-                      Read article →
-                    </Link>
+        {/* 5. AVAILABLE FUNDING PROGRAMS */}
+        <section className="sl-section">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="Available Funding Programs"
+              title="Non-dilutive grants, seed funds, and accelerators"
+              subtitle="Verified national and institutional funding sources with official links."
+              action={<Link to="/funding" className="sl-btn sl-btn-secondary sl-btn-sm">Open Funding Center</Link>}
+            />
+            <div className="sl-grid-2">
+              {featuredFunding.map((prog) => (
+                <div key={prog.id} className="sl-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="sl-badge sl-badge-blue">{prog.type}</span>
+                    <span style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--navy)' }}>{prog.amountLabel}</span>
                   </div>
+                  <h3 style={{ fontSize: 18.5 }}>{prog.name}</h3>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--blue)' }}>{prog.provider} · {prog.stage}</div>
+                  <p style={{ fontSize: 14 }}>{prog.eligibility}</p>
                 </div>
-              </motion.article>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 7. Final CTA */}
-      <section className="sl-cta-band">
-        <div className="sl-container">
-          <div className="sl-cta-card">
-            <div>
-              <span className="sl-eyebrow">7 · Discover Startups</span>
-              <h2>Ready to Explore India’s Startup Ecosystem?</h2>
-              <p>
-                Dive into the full directory of verified Indian startups, founders, investors, and opportunities.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <Link className="sl-btn sl-btn-primary sl-btn-lg" to="/discover">
-                Discover Startups <ArrowRight size={17} />
-              </Link>
-              <Link className="sl-btn sl-btn-secondary sl-btn-lg" to="/investors">
-                Explore Investors
-              </Link>
+        {/* Golden Startup Fund */}
+        <GoldenStartupFund />
+
+        {/* 6. STARTUP OPPORTUNITIES */}
+        <section className="sl-section sl-section-alt">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="Startup Opportunities"
+              title="Jobs, internships, accelerators, and co-founder tracks"
+              subtitle="Apply directly or save opportunities to your Study Life Workspace."
+              action={<Link to="/opportunities" className="sl-btn sl-btn-secondary sl-btn-sm">Browse all opportunities</Link>}
+            />
+            <div className="sl-grid-2">
+              {featuredOpportunities.map((opp) => (
+                <div key={opp.id} className="sl-card" style={{ padding: 22, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                    <span className="sl-badge sl-badge-saffron">{opp.type}</span>
+                    <span style={{ fontSize: 12.5, color: 'var(--text-secondary)' }}>{opp.location}</span>
+                  </div>
+                  <h3 style={{ fontSize: 18 }}>{opp.title}</h3>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--blue)' }}>{opp.organization}</div>
+                  <p style={{ fontSize: 14 }}>{opp.description}</p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* 7. FOUNDER STORIES */}
+        <FounderCarousel />
+
+        {/* 8. TECHNOLOGY DISCOVERIES */}
+        <section className="sl-section sl-section-alt">
+          <div className="sl-container">
+            <SectionHeader
+              eyebrow="Technology Discoveries"
+              title="Deep technology, AI, fintech, and clean energy"
+              subtitle="Explore dedicated category tracks for the technologies shaping modern businesses."
+              action={<Link to="/discover/technologies" className="sl-btn sl-btn-secondary sl-btn-sm">All technologies</Link>}
+            />
+            <div className="sl-grid-4">
+              {techDiscoveries.map((tech) => (
+                <Link key={tech.to} to={tech.to} className="sl-card" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
+                    <img src={tech.image} alt={tech.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                  <div style={{ padding: 16 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: 'var(--blue)' }}>
+                      <Cpu size={13} /> TECHNOLOGY TRACK
+                    </div>
+                    <h3 style={{ fontSize: 16.5, marginTop: 6 }}>{tech.title}</h3>
+                    <p style={{ fontSize: 13.5, marginTop: 6 }}>{tech.desc}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 9. COMPANY CASE STUDIES & 10. POPULAR LEARNING RESOURCES */}
+        <section className="sl-section">
+          <div className="sl-container">
+            <div className="sl-grid-2" style={{ gap: 28 }}>
+              <div>
+                <SectionHeader
+                  eyebrow="Company Case Studies"
+                  title="Editorial analysis & insights"
+                  action={<Link to="/insights" className="sl-btn sl-btn-secondary sl-btn-sm">All insights</Link>}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {insights.slice(0, 3).map((ins) => (
+                    <Link key={ins.slug} to={`/insights/${ins.slug}`} className="sl-card" style={{ padding: 18 }}>
+                      <span className="sl-badge sl-badge-indigo">{ins.category}</span>
+                      <h3 style={{ fontSize: 17.5, marginTop: 8 }}>{ins.title}</h3>
+                      <p style={{ fontSize: 13.5, marginTop: 6 }}>{ins.summary}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <SectionHeader
+                  eyebrow="Popular Learning Resources"
+                  title="Founder playbooks & guides"
+                  action={<Link to="/resources" className="sl-btn sl-btn-secondary sl-btn-sm">Knowledge center</Link>}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {knowledgeItems.slice(0, 3).map((res) => (
+                    <Link key={res.id} to="/resources" className="sl-card" style={{ padding: 18 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="sl-badge sl-badge-blue">{res.category}</span>
+                        <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{res.readTime}</span>
+                      </div>
+                      <h3 style={{ fontSize: 17.5, marginTop: 8 }}>{res.title}</h3>
+                      <p style={{ fontSize: 13.5, marginTop: 6 }}>{res.summary}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 11. COMMUNITY HIGHLIGHTS & UPCOMING EVENTS */}
+        <section className="sl-section sl-section-alt">
+          <div className="sl-container">
+            <div className="sl-grid-2" style={{ gap: 28 }}>
+              <div>
+                <SectionHeader
+                  eyebrow="Community Highlights · Seeded Demo"
+                  title="Founder & builder discussions"
+                  action={<Link to="/community" className="sl-btn sl-btn-secondary sl-btn-sm">Open community</Link>}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {communityPostsSeed.slice(0, 2).map((post) => (
+                    <Link key={post.id} to="/community" className="sl-card" style={{ padding: 18 }}>
+                      <span className="sl-badge sl-badge-indigo">{post.category}</span>
+                      <h3 style={{ fontSize: 17, marginTop: 8 }}>{post.title}</h3>
+                      <p style={{ fontSize: 13.5, marginTop: 6 }}>{post.body}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <SectionHeader
+                  eyebrow="Upcoming Startup Events"
+                  title="Demo days & ecosystem meetups"
+                  action={<Link to="/discover/events" className="sl-btn sl-btn-secondary sl-btn-sm">All events</Link>}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {ecosystemEventsSeed.slice(0, 2).map((ev) => (
+                    <Link key={ev.id} to="/discover/events" className="sl-card" style={{ padding: 18 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span className="sl-badge sl-badge-saffron">{ev.type}</span>
+                        <span style={{ fontSize: 12.5, color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <Calendar size={12} /> {ev.dateLabel}
+                        </span>
+                      </div>
+                      <h3 style={{ fontSize: 17, marginTop: 8 }}>{ev.title}</h3>
+                      <p style={{ fontSize: 13.5, marginTop: 6 }}>{ev.city} · {ev.organizer}</p>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. FINAL REGISTRATION CTA */}
+        <section className="sl-section">
+          <div className="sl-container">
+            <div
+              className="sl-card"
+              style={{
+                padding: '44px 36px',
+                background: 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)',
+                color: '#FFFFFF',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 24,
+              }}
+            >
+              <div style={{ maxWidth: 620 }}>
+                <span className="sl-badge" style={{ background: 'rgba(245, 158, 11, 0.16)', color: '#FBBF24' }}>
+                  STUDY LIFE Workspace
+                </span>
+                <h2 style={{ fontSize: 34, color: '#FFFFFF', marginTop: 14 }}>
+                  Ready to launch, fund, or join your next venture?
+                </h2>
+                <p style={{ color: '#CBD5E1', marginTop: 10, fontSize: 16 }}>
+                  Create your free Study Life workspace to access the Startup Creation Wizard, Business Model Canvas, investor deal pipeline, and funding tracker.
+                </p>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+                <Link to="/signup" className="sl-btn sl-btn-primary">
+                  Get Started Free <ArrowRight size={17} />
+                </Link>
+                <Link to="/discover" className="sl-btn sl-btn-secondary">
+                  <Compass size={16} /> Explore Ecosystem
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </PageTransition>
     </PageShell>
   );
 }

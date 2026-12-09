@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://studlyf.in/sitemap.xml

@@ -20,6 +20,44 @@ export function CompanyMark({ startup }) {
   );
 }
 
+export function BrandedMediaFallback({ startup }) {
+  const src = startup.logoUrl || startup.faviconUrl;
+  return (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 10,
+        background: 'linear-gradient(135deg, #EEF2FF 0%, #F8FAFC 100%)',
+        padding: 20,
+      }}
+    >
+      <div
+        style={{
+          width: 60,
+          height: 60,
+          borderRadius: 16,
+          background: '#FFFFFF',
+          border: '1px solid var(--border)',
+          display: 'grid',
+          placeItems: 'center',
+          padding: 10,
+          boxShadow: 'var(--shadow-xs)',
+        }}
+      >
+        <img src={src} alt={`${startup.name} logo`} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+      </div>
+      <span className="sl-mono" style={{ fontSize: 11.5, color: 'var(--blue)', fontWeight: 600 }}>
+        {startup.name} · {startup.headquarters}
+      </span>
+    </div>
+  );
+}
+
 export default function StartupCard({ startup, index = 0, onDetails }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -33,7 +71,11 @@ export default function StartupCard({ startup, index = 0, onDetails }) {
       transition={{ duration: 0.35, delay: Math.min(index, 6) * 0.035 }}
     >
       <div className="sl-card-media">
-        <img src={startup.image} alt={startup.imageCaption || startup.name} loading="lazy" decoding="async" />
+        {startup.image ? (
+          <img src={startup.image} alt={startup.imageCaption || startup.name} loading="lazy" decoding="async" />
+        ) : (
+          <BrandedMediaFallback startup={startup} />
+        )}
         <span className="sl-card-badge">{startup.industry}</span>
       </div>
       <div className="sl-card-body">
@@ -42,12 +84,17 @@ export default function StartupCard({ startup, index = 0, onDetails }) {
             <CompanyMark startup={startup} />
             <h3 className="sl-card-title">{startup.name}</h3>
           </div>
-          <span className="sl-tag sl-tag-lavender" style={{ fontSize: 11 }}>{startup.fundingStage}</span>
+          <span className="sl-tag sl-tag-lavender sl-mono" style={{ fontSize: 10.5 }}>{startup.fundingStage}</span>
         </div>
 
         <p className="sl-card-desc">{startup.description}</p>
 
-        <div style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>
+        <div style={{ fontSize: 12.5, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+          <strong style={{ color: 'var(--text-primary)' }}>Product:</strong> {startup.products?.[0]} ·{' '}
+          <strong style={{ color: 'var(--text-primary)' }}>Model:</strong> {startup.businessModel}
+        </div>
+
+        <div style={{ fontSize: 12.5, color: 'var(--text-primary)', fontWeight: 500 }}>
           <span style={{ color: 'var(--text-secondary)', fontWeight: 400 }}>Founders: </span>
           {startup.founders.map((f) => f.name).join(', ')}
         </div>
@@ -60,11 +107,11 @@ export default function StartupCard({ startup, index = 0, onDetails }) {
         <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
           {onDetails ? (
             <button type="button" className="sl-btn sl-btn-soft sl-btn-sm" style={{ flex: 1 }} onClick={() => onDetails(startup)}>
-              View Details <ArrowRight size={14} />
+              View Company Profile <ArrowRight size={14} />
             </button>
           ) : (
             <Link className="sl-btn sl-btn-soft sl-btn-sm" style={{ flex: 1 }} to={`/startups/${startup.slug}`}>
-              View Details <ArrowRight size={14} />
+              View Company Profile <ArrowRight size={14} />
             </Link>
           )}
           <a
@@ -72,9 +119,9 @@ export default function StartupCard({ startup, index = 0, onDetails }) {
             target="_blank"
             rel="noreferrer"
             className="sl-btn sl-btn-secondary sl-btn-sm"
-            aria-label={`Visit ${startup.name} website`}
+            aria-label={`Visit ${startup.name} official website`}
           >
-            Visit Website <ExternalLink size={13} />
+            Website <ExternalLink size={13} />
           </a>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight, MapPin, Search } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, MapPin, Search, X } from 'lucide-react';
 import { PageShell } from '../components/Layout.jsx';
 import { expertCategories, experts, expertsBySlug } from '../data/experts.js';
 
@@ -109,6 +109,12 @@ export function ExpertsPage() {
 export function ExpertProfilePage() {
   const { slug } = useParams();
   const expert = expertsBySlug[slug];
+  const [modalOpen, setModalOpen] = useState(false);
+  const [reqName, setReqName] = useState('');
+  const [reqEmail, setReqEmail] = useState('');
+  const [reqTopic, setReqTopic] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   if (!expert) {
     return (
@@ -122,6 +128,17 @@ export function ExpertProfilePage() {
       </PageShell>
     );
   }
+
+  const handleRequestSubmit = (e) => {
+    e.preventDefault();
+    if (!consent || !reqName.trim() || !reqEmail.trim() || !reqTopic.trim()) return;
+    try {
+      const existing = JSON.parse(localStorage.getItem('studlyf_mentorship_requests') || '[]');
+      existing.push({ expertId: expert.id, expertName: expert.name, reqName, reqEmail, reqTopic, createdAt: new Date().toISOString() });
+      localStorage.setItem('studlyf_mentorship_requests', JSON.stringify(existing));
+    } catch { /* ignore storage errors */ }
+    setSubmitted(true);
+  };
 
   return (
     <PageShell>
@@ -143,15 +160,61 @@ export function ExpertProfilePage() {
                 {expert.expertise.map((item) => <span key={item} className="sl-tag sl-tag-lavender">{item}</span>)}
               </div>
               <div style={{ marginTop: 22, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a href={expert.profileUrl} target="_blank" rel="noreferrer" className="sl-btn sl-btn-primary sl-btn-sm">
+                <a href={expert.profileUrl} target="_blank" rel="noreferrer" className="sl-btn sl-btn-secondary sl-btn-sm">
                   Verified Reference <ArrowUpRight size={14} />
                 </a>
-                <Link to="/signup" className="sl-btn sl-btn-secondary sl-btn-sm">Request Mentorship</Link>
+                <button type="button" className="sl-btn sl-btn-primary sl-btn-sm" onClick={() => { setModalOpen(true); setSubmitted(false); }}>
+                  Request Mentorship
+                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      {modalOpen && (
+        <div className="sl-modal-backdrop" onClick={() => setModalOpen(false)}>
+          <div className="sl-modal" role="dialog" aria-modal="true" aria-label={`Request mentorship from ${expert.name}`} onClick={(e) => e.stopPropagation()}>
+            <div className="sl-modal-head">
+              <div>
+                <span className="sl-eyebrow">Mentorship Request</span>
+                <h2 style={{ fontSize: 28 }}>Connect with {expert.name}</h2>
+              </div>
+              <button type="button" className="sl-icon-btn" aria-label="Close modal" onClick={() => setModalOpen(false)}>
+                <X size={18} />
+              </button>
+            </div>
+            {submitted ? (
+              <div style={{ padding: '20px 0', textAlign: 'center' }}>
+                <CheckCircle2 size={36} color="var(--blue)" style={{ marginInline: 'auto', marginBottom: 10 }} />
+                <h3>Request Saved in Your Workspace</h3>
+                <p style={{ marginTop: 8, fontSize: 14 }}>Your mentorship request for {expert.name} has been recorded locally. Note that direct delivery requires a configured live backend.</p>
+                <button type="button" className="sl-btn sl-btn-primary sl-btn-sm" style={{ marginTop: 16 }} onClick={() => setModalOpen(false)}>Done</button>
+              </div>
+            ) : (
+              <form onSubmit={handleRequestSubmit}>
+                <div className="sl-field">
+                  <label htmlFor="m-name">Your name</label>
+                  <input id="m-name" value={reqName} onChange={(e) => setReqName(e.target.value)} required placeholder="e.g. Priya Nair" />
+                </div>
+                <div className="sl-field">
+                  <label htmlFor="m-email">Email</label>
+                  <input id="m-email" type="email" value={reqEmail} onChange={(e) => setReqEmail(e.target.value)} required placeholder="priya@startup.in" />
+                </div>
+                <div className="sl-field">
+                  <label htmlFor="m-topic">Startup & mentorship topic</label>
+                  <input id="m-topic" value={reqTopic} onChange={(e) => setReqTopic(e.target.value)} required placeholder="e.g. FinTech unit economics & GTM feedback" />
+                </div>
+                <label style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: 13, color: 'var(--text-secondary)', marginBottom: 16 }}>
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} required style={{ marginTop: 3 }} />
+                  <span>I understand STUDY LIFE does not guarantee responses from public ecosystem leaders.</span>
+                </label>
+                <button type="submit" className="sl-btn sl-btn-primary" style={{ width: '100%' }}>Submit Mentorship Request</button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </PageShell>
   );
 }

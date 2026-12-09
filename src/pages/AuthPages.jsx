@@ -5,11 +5,15 @@ import { BrandLogo } from '../components/Layout.jsx';
 import { supabase, supabaseConfigured } from '../supabase.js';
 
 const roles = [
-  { id: 'founder', label: 'Founder', desc: 'Build your startup profile and discover investors.' },
-  { id: 'investor', label: 'Investor', desc: 'Track startups, sectors, and founder connections.' },
-  { id: 'student', label: 'Student', desc: 'Explore internships, events, and learning paths.' },
-  { id: 'expert', label: 'Expert', desc: 'Mentor startups and share domain expertise.' },
-  { id: 'enthusiast', label: 'Startup Enthusiast', desc: 'Follow India’s startup ecosystem and insights.' },
+  { id: 'founder', label: 'Founder', desc: 'Build your startup profile, business plan, and discover investors.' },
+  { id: 'investor', label: 'Investor', desc: 'Track startups, manage deal pipeline, and connect with founders.' },
+  { id: 'student', label: 'Student / Aspiring Founder', desc: 'Explore internships, case studies, and startup learning paths.' },
+  { id: 'developer', label: 'Developer / Professional', desc: 'Discover startup jobs, co-founder roles, and tech teams.' },
+  { id: 'mentor', label: 'Mentor / Advisor', desc: 'Support founders and share domain expertise.' },
+  { id: 'recruiter', label: 'Recruiter / Employer', desc: 'Post startup roles and track candidate applications.' },
+  { id: 'incubator', label: 'Incubator / Accelerator', desc: 'Manage cohort programs and startup applications.' },
+  { id: 'service_provider', label: 'Service Provider', desc: 'Offer legal, accounting, design, or engineering services.' },
+  { id: 'company_rep', label: 'Company Representative', desc: 'Manage established company profile and partnerships.' },
 ];
 
 export default function AuthPage({ mode = 'login' }) {
@@ -94,7 +98,7 @@ export default function AuthPage({ mode = 'login' }) {
         </div>
 
         <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-          STUDLYF · India’s Startup Ecosystem Platform
+          STUDY LIFE · Startup, Business & Investment Ecosystem
         </div>
       </div>
 
@@ -105,7 +109,7 @@ export default function AuthPage({ mode = 'login' }) {
               {mode === 'login' ? 'Welcome Back' : mode === 'signup' ? `Step ${step} of 2 · Onboarding` : 'Account Recovery'}
             </span>
             <h1 style={{ fontSize: 30 }}>
-              {mode === 'login' ? 'Sign in to STUDLYF' : mode === 'signup' ? 'Create your STUDLYF profile' : 'Reset your password'}
+              {mode === 'login' ? 'Sign in to STUDY LIFE' : mode === 'signup' ? 'Create your STUDY LIFE profile' : 'Reset your password'}
             </h1>
             <p style={{ marginTop: 8, fontSize: 14.5 }}>
               {mode === 'login'
@@ -218,7 +222,7 @@ export default function AuthPage({ mode = 'login' }) {
 
           <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-secondary)', textAlign: 'center' }}>
             {mode === 'login' ? (
-              <>New to STUDLYF? <Link to="/signup" style={{ color: 'var(--blue)', fontWeight: 600 }}>Create an account</Link></>
+              <>New to STUDY LIFE? <Link to="/signup" style={{ color: 'var(--blue)', fontWeight: 600 }}>Create an account</Link></>
             ) : (
               <>Already have an account? <Link to="/login" style={{ color: 'var(--blue)', fontWeight: 600 }}>Sign in</Link></>
             )}

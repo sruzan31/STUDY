@@ -14,7 +14,18 @@ function makeStartup(entry) {
     image: f.image || null,
   }));
   const allFounders = [...resolvedFounders, ...extraFounders];
-  const primaryPhoto = entry.image || allFounders.find((f) => f.image)?.image || '/images/ecosystem/bengaluru.jpg';
+  const primaryPhoto = entry.image === null ? null : (entry.image || allFounders.find((f) => f.image)?.image || null);
+
+  const modelMap = {
+    FinTech: 'B2C / B2B',
+    SaaS: 'B2B SaaS',
+    'E-commerce': 'Marketplace / D2C',
+    FoodTech: 'Marketplace',
+    EdTech: 'B2C',
+    'Mobility & EV': 'D2C / Hardware',
+    SpaceTech: 'B2B / DeepTech',
+    'Consumer Technology': 'D2C',
+  };
 
   return {
     ...entry,
@@ -23,6 +34,8 @@ function makeStartup(entry) {
     founded: entry.foundedYear,
     summary: entry.description,
     fundingStage: entry.fundingStage || 'Venture-backed',
+    businessModel: entry.businessModel || modelMap[entry.industry] || 'B2C',
+    problem: entry.problem || `Addresses core efficiency and access gaps in India’s ${entry.industry} sector.`,
     categories: entry.categories || [entry.industry],
     socials: entry.socials || [],
     founders: allFounders,
@@ -318,8 +331,8 @@ export const startups = [
       '2015: Expanded from online-only into physical retail stores.',
       '2021: Completed landmark IPO on NSE and BSE.',
     ],
-    image: '/images/ecosystem/mumbai.jpg',
-    imageCaption: 'Mumbai, headquarters of Nykaa (FSN E-Commerce)',
+    image: null,
+    imageCaption: 'Nykaa (FSN E-Commerce Ventures)',
     sourceUrls: [
       { label: 'Official website', href: 'https://www.nykaa.com/' },
       { label: 'Wikipedia', href: 'https://en.wikipedia.org/wiki/Nykaa' },
@@ -460,8 +473,8 @@ export const startups = [
       '2018: Rebranded to Freshworks with a multi-product SaaS suite.',
       '2021: Became the first Indian-born SaaS company to list on NASDAQ.',
     ],
-    image: '/images/ecosystem/chennai.jpg',
-    imageCaption: 'Chennai, birthplace of Freshworks and India’s SaaS corridor',
+    image: null,
+    imageCaption: 'Freshworks Inc. global SaaS',
     sourceUrls: [
       { label: 'Official website', href: 'https://www.freshworks.com/' },
       { label: 'Wikipedia', href: 'https://en.wikipedia.org/wiki/Freshworks' },

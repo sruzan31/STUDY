@@ -12,6 +12,9 @@ export const startupCategories = [
   'Agritech',
   'DeepTech',
   'Consumer Technology',
+  'Cybersecurity',
+  'CleanTech',
+  'Robotics',
 ];
 
 export const ecosystemHubs = [

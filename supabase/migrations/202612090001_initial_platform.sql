@@ -14,7 +14,7 @@ $$;
 create table public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   display_name text not null default '' check (char_length(display_name) <= 120),
-  role text not null default 'founder' check (role in ('founder', 'investor', 'mentor')),
+  role text not null default 'founder' check (role in ('founder', 'investor', 'student', 'developer', 'mentor', 'enthusiast')),
   organization text not null default '' check (char_length(organization) <= 180),
   bio text not null default '' check (char_length(bio) <= 2000),
   website text,
@@ -47,7 +47,7 @@ begin
   values (
     new.id,
     left(coalesce(new.raw_user_meta_data ->> 'display_name', ''), 120),
-    case when requested_role in ('founder', 'investor', 'mentor') then requested_role else 'founder' end
+    case when requested_role in ('founder', 'investor', 'student', 'developer', 'mentor', 'enthusiast') then requested_role else 'founder' end
   )
   on conflict (id) do nothing;
   return new;

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Clock3, Search } from 'lucide-react';
 import { PageShell } from '../components/Layout.jsx';
 import { insightCategories, insights, insightsBySlug } from '../data/insights.js';
+import { startups } from '../data/startups.js';
 
 export function InsightsPage() {
   const shouldReduceMotion = useReducedMotion();
@@ -25,7 +26,7 @@ export function InsightsPage() {
       <section className="sl-page-hero">
         <div className="sl-container">
           <motion.div initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <span className="sl-eyebrow">STUDLYF Insights</span>
+            <span className="sl-eyebrow">STUDY LIFE Insights</span>
             <h1>Editorial Reporting on India’s Startup Economy.</h1>
             <p>
               Case studies, infrastructure briefs, and deep dives into the founders and technologies shaping India’s innovation landscape.
@@ -88,6 +89,49 @@ export function InsightsPage() {
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Verified Ecosystem Data Visualisations */}
+          <div style={{ marginTop: 64 }}>
+            <span className="sl-eyebrow">Verified Dataset Breakdown</span>
+            <h2 style={{ fontSize: 'clamp(26px, 3vw, 36px)', marginBottom: 8 }}>Indian Startup Distribution</h2>
+            <p style={{ fontSize: 13.5, marginBottom: 24 }} className="sl-mono">
+              Source: STUDY LIFE Verified Directory · {startups.length} profiled startups · Last checked Dec 2026
+            </p>
+            <div className="sl-grid-2">
+              <div className="sl-card" style={{ padding: 24 }}>
+                <h3 style={{ fontSize: 18, marginBottom: 16 }}>By Headquarters City</h3>
+                {Object.entries(
+                  startups.reduce((acc, s) => ({ ...acc, [s.headquarters]: (acc[s.headquarters] || 0) + 1 }), {})
+                ).sort((a, b) => b[1] - a[1]).map(([city, count]) => (
+                  <div key={city} style={{ marginBottom: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, marginBottom: 4 }}>
+                      <span>{city}</span>
+                      <span className="sl-mono" style={{ color: 'var(--blue)', fontWeight: 600 }}>{count}</span>
+                    </div>
+                    <div style={{ height: 7, borderRadius: 999, background: 'var(--bg-alt)', overflow: 'hidden' }}>
+                      <div style={{ width: `${(count / startups.length) * 100}%`, height: '100%', background: 'var(--blue)', borderRadius: 999 }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="sl-card" style={{ padding: 24 }}>
+                <h3 style={{ fontSize: 18, marginBottom: 16 }}>By Primary Sector</h3>
+                {Object.entries(
+                  startups.reduce((acc, s) => ({ ...acc, [s.industry]: (acc[s.industry] || 0) + 1 }), {})
+                ).sort((a, b) => b[1] - a[1]).map(([sector, count]) => (
+                  <div key={sector} style={{ marginBottom: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13.5, marginBottom: 4 }}>
+                      <span>{sector}</span>
+                      <span className="sl-mono" style={{ color: 'var(--coral)', fontWeight: 600 }}>{count}</span>
+                    </div>
+                    <div style={{ height: 7, borderRadius: 999, background: 'var(--bg-alt)', overflow: 'hidden' }}>
+                      <div style={{ width: `${(count / startups.length) * 100}%`, height: '100%', background: 'var(--coral)', borderRadius: 999 }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

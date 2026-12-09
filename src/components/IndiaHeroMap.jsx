@@ -70,15 +70,15 @@ export default function IndiaHeroMap() {
         >
           <defs>
             <filter id="slIndiaGlow" x="-8%" y="-8%" width="116%" height="116%">
-              <feDropShadow dx="0" dy="4" stdDeviation="7" floodColor="#3157F6" floodOpacity="0.14" />
+              <feDropShadow dx="0" dy="4" stdDeviation="7" floodColor="#4F46E5" floodOpacity="0.14" />
             </filter>
             <radialGradient id="slPulseBlue" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#3157F6" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#3157F6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#4F46E5" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#4F46E5" stopOpacity="0" />
             </radialGradient>
             <radialGradient id="slPulseCoral" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FF765F" stopOpacity="0.48" />
-              <stop offset="100%" stopColor="#FF765F" stopOpacity="0" />
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
             </radialGradient>
           </defs>
 
@@ -104,7 +104,7 @@ export default function IndiaHeroMap() {
           <motion.path
             d={indiaMapData.outline}
             fill="none"
-            stroke="#3157F6"
+            stroke="#4F46E5"
             strokeOpacity="0.62"
             strokeWidth="1.6"
             initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0.2 }}
@@ -126,9 +126,9 @@ export default function IndiaHeroMap() {
                   <motion.path
                     d={`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`}
                     fill="none"
-                    stroke={isHighlighted ? '#3157F6' : '#9AAEFF'}
+                    stroke={isHighlighted ? '#4F46E5' : '#A5B4FC'}
                     strokeWidth={isHighlighted ? 2 : 1.1}
-                    strokeOpacity={isHighlighted ? 0.78 : 0.38}
+                    strokeOpacity={isHighlighted ? 0.78 : 0.42}
                     initial={shouldReduceMotion ? false : { pathLength: 0, opacity: 0 }}
                     animate={{ pathLength: 1, opacity: 1 }}
                     transition={{ duration: 0.85, delay: 0.55 + idx * 0.05 }}
@@ -137,7 +137,7 @@ export default function IndiaHeroMap() {
                     <motion.path
                       d={`M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`}
                       fill="none"
-                      stroke="#FF765F"
+                      stroke="#F59E0B"
                       strokeWidth="2.2"
                       strokeDasharray="6 24"
                       animate={{ strokeDashoffset: [0, -60] }}
@@ -180,7 +180,7 @@ export default function IndiaHeroMap() {
                     cx={hub.x}
                     cy={hub.y}
                     r={isActive ? 7.5 : 5}
-                    fill={isActive ? '#FF765F' : '#3157F6'}
+                    fill={isActive ? '#F59E0B' : '#4F46E5'}
                     stroke="#FFFFFF"
                     strokeWidth="2.2"
                   />
@@ -190,8 +190,8 @@ export default function IndiaHeroMap() {
                     textAnchor={labelOffset.anchor}
                     fontSize={isActive ? '12.5' : '10.5'}
                     fontWeight={isActive ? '700' : '500'}
-                    fontFamily="Geist Mono, monospace"
-                    fill={isActive ? '#171717' : '#3E4656'}
+                    fontFamily="Inter, sans-serif"
+                    fill={isActive ? '#0F172A' : '#475569'}
                   >
                     {hub.name}
                   </text>
@@ -266,14 +266,14 @@ export default function IndiaHeroMap() {
               </div>
             ) : (
               <div style={{ padding: 18, borderRadius: 12, background: 'var(--bg-secondary)', border: '1px solid var(--border)', fontSize: 13.5, color: 'var(--text-secondary)' }}>
-                Active Indian startup hub tracked on STUDLYF.{' '}
+                Active Indian startup hub tracked on STUDY LIFE.{' '}
                 <Link to="/discover" style={{ color: 'var(--blue)', fontWeight: 600 }}>Explore full directory →</Link>
               </div>
             )}
           </div>
 
           {/* Fixed Bottom City Navigation */}
-          <div className="sl-map-panel-foot">
+          <div id="india-city-chips" className="sl-map-panel-foot">
             {heroHubs.map((h) => (
               <button
                 key={h.id}

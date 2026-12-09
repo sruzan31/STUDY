@@ -8,6 +8,7 @@ import { opportunities } from '../src/data/opportunities.js';
 import { experts } from '../src/data/experts.js';
 import { insights } from '../src/data/insights.js';
 import { ecosystemHubs } from '../src/data/categories.js';
+import { globalCompanies13 } from '../src/data/globalCompanies13.js';
 
 function isValidImageBuffer(buf) {
   if (!buf || buf.length < 16) return false;
@@ -40,6 +41,10 @@ insights.forEach((i) => {
   addRef('insight-author', i.author, i.authorImage);
 });
 ecosystemHubs.forEach((h) => addRef('hub', h.city, h.image));
+globalCompanies13.forEach((g) => {
+  addRef('global-company', g.name, g.image);
+  addRef('global-founder', g.name, g.founderImage);
+});
 
 let failures = 0;
 const checkedFiles = new Map();

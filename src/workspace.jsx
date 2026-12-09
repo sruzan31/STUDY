@@ -40,11 +40,11 @@ export function WorkspaceRoute({ type }) {
 
   if (!supabaseConfigured) {
     return <section className="workspace-access">
-      <Link to="/" className="workspace-wordmark">STUDLYF</Link>
+      <Link to="/" className="workspace-wordmark">STUDY LIFE</Link>
       <span className="eyebrow">PRIVATE WORKSPACE</span>
       <h1>Connect your secure workspace.</h1>
       <p>{supabaseSetupMessage} Private account and company data will not be stored in this browser.</p>
-      <Link className="button" to="/">Return to STUDLYF <ArrowRight size={15}/></Link>
+      <Link className="button" to="/">Return to STUDY LIFE <ArrowRight size={15}/></Link>
     </section>;
   }
   if (loading) return <section className="workspace-access"><p>Checking your secure session…</p></section>;
@@ -258,7 +258,7 @@ function WorkspaceApp({ type, user }) {
 
   return <div className={`dashboard connected-dashboard ${type}`}>
     <aside className="dashboard-sidebar">
-      <div className="dash-brand"><Link className="logo" to="/"><span className="logo-mark"><span/></span><b>STUDLYF</b></Link></div>
+      <div className="dash-brand"><Link className="logo" to="/"><span className="logo-mark"><span/></span><b>STUDY LIFE</b></Link></div>
       <div className="workspace-switch"><span>{type.toUpperCase()} WORKSPACE</span><b>{profile?.display_name || user.email}</b></div>
       <nav aria-label={`${type} workspace`}>
         {items.map(([slug, label, Icon]) => <Link className={section === slug ? 'active' : ''} to={`/app/${type}/${slug}`} key={slug}><Icon size={16}/><span>{label}</span></Link>)}
@@ -399,7 +399,7 @@ function CompanyEditor({ company, user, onSaved, onCancel }) {
       <label className="workspace-form-wide">Supporting source URL (optional)<input type="url" value={form.source_url} onChange={(event) => update('source_url', event.target.value)} placeholder="A source you are submitting, not independently verified"/></label>
       <label>Profile visibility<select value={form.visibility} onChange={(event) => update('visibility', event.target.value)}><option value="private">Private</option><option value="public">Public · labeled founder-reported</option></select></label>
     </div>
-    <p className="workspace-form-note">Profile information is founder-reported. A source URL does not imply STUDLYF has verified the claim. Private information should not be entered in public fields.</p>
+    <p className="workspace-form-note">Profile information is founder-reported. A source URL does not imply STUDY LIFE has verified the claim. Private information should not be entered in public fields.</p>
     <div className="workspace-form-actions"><button className="button" disabled={busy}>{busy ? 'Saving…' : 'Save company profile'}</button><button type="button" className="button secondary" onClick={onCancel}>Cancel</button></div>
   </form>;
 }
@@ -657,7 +657,7 @@ function DataRoom({ user, company, onError }) {
     if (shareError) setError(shareError.message);
     else {
       setEmail('');
-      setNotice('Access has been updated if that email belongs to a STUDLYF account.');
+      setNotice('Access has been updated if that email belongs to a STUDY LIFE account.');
       const { data, error: listError } = await supabase.from('document_permissions').select('id,document_id,user_id,expires_at,revoked_at,created_at');
       if (listError) setError(listError.message);
       else setPermissions(data || []);

@@ -1,0 +1,168 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
+import { useAuth } from '../auth-context.jsx';
+
+const navLinks = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/discover', label: 'Discover Startups' },
+  { to: '/founders', label: 'Founders' },
+  { to: '/investors', label: 'Investors' },
+  { to: '/opportunities', label: 'Opportunities' },
+  { to: '/experts', label: 'Experts' },
+  { to: '/insights', label: 'Insights' },
+  { to: '/about', label: 'About' },
+];
+
+export function BrandLogo() {
+  return (
+    <Link className="sl-logo" to="/">
+      <span className="sl-logo-mark" aria-hidden="true">S</span>
+      <span>STUDLYF</span>
+    </Link>
+  );
+}
+
+export function Header() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { user } = useAuth();
+  const location = useLocation();
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  return (
+    <header className="sl-header">
+      <div className="sl-container sl-header-inner">
+        <BrandLogo />
+        <nav className="sl-nav" aria-label="Primary navigation">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => (isActive ? 'active' : undefined)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="sl-header-actions">
+          {user ? (
+            <Link className="sl-btn sl-btn-primary sl-btn-sm" to="/dashboard">
+              Dashboard
+            </Link>
+          ) : (
+            <>
+              <Link className="sl-btn sl-btn-secondary sl-btn-sm" to="/login">
+                Sign In
+              </Link>
+              <Link className="sl-btn sl-btn-primary sl-btn-sm" to="/signup">
+                Get Started
+              </Link>
+            </>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="sl-mobile-toggle"
+          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((prev) => !prev)}
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="sl-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+          {navLinks.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) => (isActive ? 'active' : undefined)}
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          <div style={{ display: 'flex', gap: 10, marginTop: 16, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+            {user ? (
+              <Link className="sl-btn sl-btn-primary" style={{ flex: 1 }} to="/dashboard">
+                Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link className="sl-btn sl-btn-secondary" style={{ flex: 1 }} to="/login">
+                  Sign In
+                </Link>
+                <Link className="sl-btn sl-btn-primary" style={{ flex: 1 }} to="/signup">
+                  Get Started
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="sl-footer">
+      <div className="sl-container">
+        <div className="sl-footer-grid">
+          <div>
+            <BrandLogo />
+            <p style={{ marginTop: 14, maxWidth: 320, fontSize: 14 }}>
+              Connecting India’s startups, founders, investors, experts, and emerging talent through verified ecosystem intelligence.
+            </p>
+          </div>
+          <div>
+            <h4>Platform</h4>
+            <div className="sl-footer-links">
+              <Link to="/discover">Discover Startups</Link>
+              <Link to="/investors">Investors</Link>
+              <Link to="/opportunities">Opportunities</Link>
+              <Link to="/experts">Experts</Link>
+            </div>
+          </div>
+          <div>
+            <h4>Editorial</h4>
+            <div className="sl-footer-links">
+              <Link to="/insights">Insights</Link>
+              <Link to="/about">About STUDLYF</Link>
+              <Link to="/dashboard">Workspace</Link>
+            </div>
+          </div>
+          <div>
+            <h4>Account</h4>
+            <div className="sl-footer-links">
+              <Link to="/login">Sign In</Link>
+              <Link to="/signup">Get Started</Link>
+              <Link to="/forgot-password">Reset Password</Link>
+            </div>
+          </div>
+        </div>
+        <div className="sl-footer-bottom">
+          <span>© {new Date().getFullYear()} STUDLYF. India’s Startup Ecosystem Platform.</span>
+          <span>Built with verified startup & founder records.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function PageShell({ children }) {
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Header />
+      <main style={{ flex: 1 }}>{children}</main>
+      <Footer />
+    </div>
+  );
+}
